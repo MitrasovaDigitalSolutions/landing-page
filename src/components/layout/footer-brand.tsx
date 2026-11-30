@@ -38,29 +38,29 @@ export function FooterBrand({
     <div>
       <div className="flex items-center gap-3">
         {hasLogo ? (
-          <div className="relative size-11 shrink-0 overflow-hidden rounded-xl border border-slate-200/90 bg-white p-1">
+          <div className="relative size-11 shrink-0 overflow-hidden rounded-xl bg-white/95 dark:bg-card/95 p-1 ring-1 ring-slate-200/90 dark:ring-white/15">
             <SmartImage
               src={logoUrl}
               fallbackPath={logoPath}
               alt={siteTitle}
               fill
               className="object-contain"
-              fallbackClassName="bg-primary text-sm font-extrabold text-white"
+              fallbackClassName="bg-primary-solid text-sm font-extrabold text-white"
               fallback={<span>{initials}</span>}
             />
           </div>
         ) : (
-          <div className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-primary text-sm font-extrabold text-white">
+          <div className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-primary-solid text-sm font-extrabold text-white">
             {initials}
           </div>
         )}
 
         <div>
-          <span className="block text-lg font-bold tracking-tight text-slate-900">
+          <span className="block text-lg font-bold tracking-tight text-slate-900 dark:text-slate-100">
             {siteTitle}
           </span>
           {badanHukum ? (
-            <span className="text-[11px] font-semibold tracking-wide text-slate-500">
+            <span className="text-[11px] font-semibold tracking-wide text-slate-500 dark:text-slate-400">
               Badan Hukum: {badanHukum}
             </span>
           ) : (
@@ -72,7 +72,7 @@ export function FooterBrand({
       </div>
 
       {tagline ? (
-        <p className="mt-4 max-w-sm text-sm leading-relaxed text-slate-600">
+        <p className="mt-4 max-w-sm text-sm leading-relaxed text-slate-600 dark:text-slate-400">
           {tagline}
         </p>
       ) : null}
@@ -85,7 +85,7 @@ export function FooterBrand({
               href={String(url)}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 capitalize transition-colors hover:border-primary/40 hover:text-primary"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-card px-3 py-1.5 text-xs font-semibold text-slate-700 dark:text-slate-300 capitalize transition-colors hover:border-primary/40 hover:text-primary"
             >
               <Globe className="size-3.5 text-primary" />
               <span>{platform}</span>

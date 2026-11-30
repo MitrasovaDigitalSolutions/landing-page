@@ -7,6 +7,7 @@ import { NavbarMobileFooter } from "@/components/layout/navbar-mobile-footer";
 import { NavbarMobileGroup } from "@/components/layout/navbar-mobile-group";
 import { NavbarMobileProducts } from "@/components/layout/navbar-mobile-products";
 import { SmartImage } from "@/components/shared/smart-image";
+import { ThemeToggle } from "@/components/shared/theme-toggle";
 import { Button } from "@/components/ui/button";
 import {
   Sheet,
@@ -74,8 +75,8 @@ export function NavbarMobile({
             className={cn(
               "size-9 rounded-xl transition-colors lg:hidden",
               isOverHero
-                ? "border-white/25 bg-white/10 text-white backdrop-blur-xs hover:bg-white/20 hover:text-white"
-                : "border-slate-200 bg-white text-slate-700"
+                ? "border-white/25 bg-white/10 text-white backdrop-blur-xs hover:bg-white/20 dark:hover:bg-slate-800 hover:text-white"
+                : "border-slate-200 bg-white text-slate-700 dark:border-slate-800 dark:bg-card dark:text-slate-300"
             )}
             aria-label="Buka menu navigasi"
           />
@@ -86,11 +87,11 @@ export function NavbarMobile({
 
       <SheetContent
         side="right"
-        className="flex w-[85vw] max-w-sm flex-col gap-0 border-l border-slate-200 p-0"
+        className="flex w-[85vw] max-w-sm flex-col gap-0 border-l border-slate-200 dark:border-slate-800 p-0"
       >
-        <SheetHeader className="flex-row items-center gap-3 border-b border-slate-100 p-5 pr-12 text-left">
+        <SheetHeader className="flex-row items-center gap-3 border-b border-slate-100 p-5 pr-12 text-left dark:border-slate-800/80">
           {hasLogo ? (
-            <div className="relative size-9 shrink-0 overflow-hidden rounded-xl border border-slate-200/80 bg-white p-1">
+            <div className="relative size-9 shrink-0 overflow-hidden rounded-xl bg-white/95 dark:bg-card/95 p-1 ring-1 ring-slate-200/80 dark:ring-white/15">
               <SmartImage
                 src={logoUrl}
                 fallbackPath={logoPath}
@@ -98,22 +99,22 @@ export function NavbarMobile({
                 fill
                 sizes="36px"
                 className="object-contain"
-                fallbackClassName="bg-primary text-xs font-extrabold text-white"
+                fallbackClassName="bg-primary-solid text-xs font-extrabold text-white"
                 fallback={<span>{initials}</span>}
               />
             </div>
           ) : (
-            <div className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-primary text-xs font-extrabold text-white">
+            <div className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-primary-solid text-xs font-extrabold text-white">
               {initials}
             </div>
           )}
 
           <div className="min-w-0">
-            <SheetTitle className="truncate text-sm font-bold text-slate-900">
+            <SheetTitle className="truncate text-sm font-bold text-slate-900 dark:text-slate-100">
               {siteTitle}
             </SheetTitle>
             {tagline ? (
-              <p className="truncate text-[11px] text-slate-500">{tagline}</p>
+              <p className="truncate text-[11px] text-slate-500 dark:text-slate-400">{tagline}</p>
             ) : null}
           </div>
         </SheetHeader>
@@ -150,7 +151,7 @@ export function NavbarMobile({
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={closeMenu}
-                  className="flex items-center justify-between rounded-xl px-3.5 py-2.5 text-sm font-semibold text-slate-700 transition-colors hover:bg-slate-100 hover:text-primary"
+                  className="flex items-center justify-between rounded-xl px-3.5 py-2.5 text-sm font-semibold text-slate-700 dark:text-slate-300 transition-colors hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary"
                 >
                   <span>{item.label}</span>
                   <ArrowUpRight className="size-3.5 text-slate-400" />
@@ -163,13 +164,20 @@ export function NavbarMobile({
                 key={`${item.label}-${item.href}`}
                 href={item.href}
                 onClick={closeMenu}
-                className="rounded-xl px-3.5 py-2.5 text-sm font-semibold text-slate-700 transition-colors hover:bg-slate-100 hover:text-primary"
+                className="rounded-xl px-3.5 py-2.5 text-sm font-semibold text-slate-700 dark:text-slate-300 transition-colors hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary"
               >
                 {item.label}
               </Link>
             );
           })}
         </nav>
+
+        <div className="border-t border-slate-100 px-5 py-3 dark:border-slate-800/80">
+          <p className="mb-2 text-[11px] font-bold tracking-wider text-slate-500 uppercase dark:text-slate-400">
+            Tema Tampilan
+          </p>
+          <ThemeToggle variant="segmented" />
+        </div>
 
         <NavbarMobileFooter
           contact={contact}

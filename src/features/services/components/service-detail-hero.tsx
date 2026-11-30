@@ -26,11 +26,11 @@ export function ServiceDetailHero({
   const highlights = (service.features ?? []).filter(Boolean).slice(0, 3);
 
   return (
-    <section className="border-b border-slate-200/80 bg-gradient-to-b from-[#F4F8F5] to-white py-7 md:py-11">
+    <section className="border-b border-slate-200/80 dark:border-slate-800 bg-gradient-to-b from-surface-hero to-white dark:to-background py-7 md:py-11">
       <Container>
         <Link
           href="/produk"
-          className="inline-flex items-center gap-2 text-xs font-semibold text-slate-600 transition-colors hover:text-primary"
+          className="inline-flex items-center gap-2 text-xs font-semibold text-slate-600 dark:text-slate-400 transition-colors hover:text-primary"
         >
           <ArrowLeft className="size-3.5" />
           <span>Kembali ke Katalog Produk</span>

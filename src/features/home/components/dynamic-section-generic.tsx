@@ -49,8 +49,8 @@ export function DynamicSectionGeneric({
   return (
     <section
       className={cn(
-        "border-b border-slate-200/80 py-9 md:py-12",
-        index % 2 === 0 ? "bg-white" : "bg-[#F7F9F7]"
+        "border-b border-slate-200/80 dark:border-slate-800 py-9 md:py-12",
+        index % 2 === 0 ? "bg-white dark:bg-card" : "bg-surface-subtle"
       )}
     >
       <Container
@@ -71,13 +71,13 @@ export function DynamicSectionGeneric({
           ) : null}
 
           {section.title ? (
-            <h2 className="text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
+            <h2 className="text-2xl font-extrabold tracking-tight text-slate-900 dark:text-slate-100 sm:text-3xl">
               {section.title}
             </h2>
           ) : null}
 
           {paragraphs.length > 0 ? (
-            <div className="mt-4 space-y-3 text-sm leading-relaxed text-slate-600 sm:text-base">
+            <div className="mt-4 space-y-3 text-sm leading-relaxed text-slate-600 dark:text-slate-400 sm:text-base">
               {paragraphs.map((text, idx) => (
                 <p key={`p-${idx}`}>{text}</p>
               ))}
@@ -106,7 +106,7 @@ export function DynamicSectionGeneric({
         </div>
 
         {imageUrl ? (
-          <div className="relative aspect-16/10 overflow-hidden rounded-2xl border border-slate-200/80 bg-slate-100 shadow-xs lg:col-span-5">
+          <div className="relative aspect-16/10 overflow-hidden rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-slate-100 dark:bg-slate-800/80 shadow-xs lg:col-span-5">
             <SmartImage
               src={imageUrl}
               alt={section.title ?? "Ilustrasi"}

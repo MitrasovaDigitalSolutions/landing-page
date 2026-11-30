@@ -19,7 +19,7 @@ export function CtaBannerCard({
   const cta = resolvePrimaryCta(section, "Hubungi Kami");
 
   return (
-    <div className="relative overflow-hidden rounded-3xl bg-primary px-6 py-12 text-white shadow-xl sm:px-12 sm:py-16">
+    <div className="relative overflow-hidden rounded-3xl bg-primary-solid px-6 py-12 text-white shadow-xl sm:px-12 sm:py-16">
       <div className="pointer-events-none absolute -top-24 -right-24 size-80 rounded-full bg-white/10 blur-3xl" />
       <div className="pointer-events-none absolute -bottom-24 -left-24 size-80 rounded-full bg-black/10 blur-3xl" />
 
@@ -43,7 +43,7 @@ export function CtaBannerCard({
           <Button
             size="lg"
             nativeButton={false}
-            className="h-12 rounded-xl bg-white px-7 font-bold text-primary shadow-lg hover:bg-slate-50"
+            className="h-12 rounded-xl bg-white dark:bg-card px-7 font-bold text-primary shadow-lg hover:bg-slate-50 dark:hover:bg-slate-800/80"
             render={<a href={cta.url} />}
           >
             <span>{cta.text}</span>

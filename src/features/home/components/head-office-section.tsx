@@ -51,7 +51,7 @@ export function HeadOfficeSection({
   return (
     <section
       id="office"
-      className="border-b border-slate-200/80 bg-white py-16 md:py-24"
+      className="border-b border-slate-200/80 dark:border-slate-800 bg-white dark:bg-card py-16 md:py-24"
     >
       <Container className="grid grid-cols-1 items-stretch gap-10 lg:grid-cols-12">
         <motion.div
@@ -69,14 +69,14 @@ export function HeadOfficeSection({
               </span>
             </div>
 
-            <h2 className="text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
+            <h2 className="text-2xl font-extrabold tracking-tight text-slate-900 dark:text-slate-100 sm:text-3xl">
               {title}
             </h2>
 
             {address ? (
-              <div className="mt-5 flex items-start gap-3 rounded-2xl border border-slate-200/90 bg-slate-50/80 p-4">
+              <div className="mt-5 flex items-start gap-3 rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-900/70 p-4">
                 <MapPin className="mt-0.5 size-5 shrink-0 text-primary" />
-                <p className="text-sm leading-relaxed font-medium text-slate-700">
+                <p className="text-sm leading-relaxed font-medium text-slate-700 dark:text-slate-300">
                   {address}
                 </p>
               </div>
@@ -86,7 +86,7 @@ export function HeadOfficeSection({
               {contact?.phone ? (
                 <a
                   href={`tel:${contact.phone.replaceAll(/\s+/g, "")}`}
-                  className="flex items-center gap-3 text-sm font-semibold text-slate-700 transition-colors hover:text-primary"
+                  className="flex items-center gap-3 text-sm font-semibold text-slate-700 dark:text-slate-300 transition-colors hover:text-primary"
                 >
                   <Phone className="size-4 shrink-0 text-primary" />
                   <span>{contact.phone}</span>
@@ -98,7 +98,7 @@ export function HeadOfficeSection({
                   href={formatWhatsappHref(contact.whatsapp)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-3 text-sm font-semibold text-slate-700 transition-colors hover:text-primary"
+                  className="flex items-center gap-3 text-sm font-semibold text-slate-700 dark:text-slate-300 transition-colors hover:text-primary"
                 >
                   <MessageCircle className="size-4 shrink-0 text-primary" />
                   <span>WhatsApp: +{contact.whatsapp.replaceAll(/\D/g, "")}</span>
@@ -108,7 +108,7 @@ export function HeadOfficeSection({
               {contact?.email ? (
                 <a
                   href={`mailto:${contact.email}`}
-                  className="flex items-center gap-3 text-sm font-semibold text-slate-700 transition-colors hover:text-primary"
+                  className="flex items-center gap-3 text-sm font-semibold text-slate-700 dark:text-slate-300 transition-colors hover:text-primary"
                 >
                   <Mail className="size-4 shrink-0 text-primary" />
                   <span>{contact.email}</span>
@@ -116,7 +116,7 @@ export function HeadOfficeSection({
               ) : null}
 
               {legal?.badan_hukum ? (
-                <div className="flex items-center gap-3 pt-1 text-xs font-medium text-slate-500">
+                <div className="flex items-center gap-3 pt-1 text-xs font-medium text-slate-500 dark:text-slate-400">
                   <ShieldCheck className="size-4 shrink-0 text-primary" />
                   <span>Badan Hukum: {legal.badan_hukum}</span>
                 </div>
@@ -144,7 +144,7 @@ export function HeadOfficeSection({
                 variant="outline"
                 size="lg"
                 nativeButton={false}
-                className="h-11 rounded-xl border-slate-300 px-5 text-xs font-bold text-slate-700 hover:border-primary/40 hover:text-primary"
+                className="h-11 rounded-xl border-slate-300 dark:border-slate-700 px-5 text-xs font-bold text-slate-700 dark:text-slate-300 hover:border-primary/40 hover:text-primary"
                 render={
                   <a
                     href={formatWhatsappHref(contact.whatsapp)}

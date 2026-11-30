@@ -20,7 +20,7 @@ export function StrategyProgramSection({
   const defaultTitle = isProgram ? "Program Kerja" : "Strategi";
 
   return (
-    <section className="border-b border-slate-200/80 bg-white py-9 md:py-12">
+    <section className="border-b border-slate-200/80 dark:border-slate-800 bg-white dark:bg-card py-9 md:py-12">
       <Container>
         <SectionHeading
           badge={section.payload?.badge ?? section.subtitle ?? defaultBadge}

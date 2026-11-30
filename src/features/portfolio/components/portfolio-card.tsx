@@ -32,9 +32,9 @@ export function PortfolioCard({
   );
 
   return (
-    <Card className="group flex flex-col justify-between overflow-hidden rounded-2xl border border-slate-200/90 bg-white p-0 shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-lg">
+    <Card className="group flex flex-col justify-between overflow-hidden rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-card p-0 shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-lg">
       <div>
-        <div className="relative aspect-16/10 w-full overflow-hidden border-b border-slate-100 bg-sky-50">
+        <div className="relative aspect-16/10 w-full overflow-hidden border-b border-slate-100 dark:border-slate-800/80 bg-sky-50 dark:bg-sky-950/40">
           <SmartImage
             src={portfolio.thumbnail_url}
             fallbackPath={portfolio.thumbnail_path}
@@ -42,11 +42,11 @@ export function PortfolioCard({
             fill
             className="object-cover transition-transform duration-300 group-hover:scale-105"
             sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-            fallbackClassName="bg-sky-50"
+            fallbackClassName="bg-sky-50 dark:bg-sky-950/40"
             fallback={fallbackGraphic}
           />
           {portfolio.service_type ? (
-            <span className="absolute top-3 left-3 rounded-lg border border-white/80 bg-white/95 px-2.5 py-1 text-[10px] font-bold text-primary uppercase shadow-xs">
+            <span className="absolute top-3 left-3 rounded-lg border border-white/80 bg-white/95 dark:bg-card/95 px-2.5 py-1 text-[10px] font-bold text-primary uppercase shadow-xs">
               {portfolio.service_type.name}
             </span>
           ) : null}
@@ -58,23 +58,23 @@ export function PortfolioCard({
         </div>
 
         <div className="p-6">
-          <h3 className="text-lg font-bold tracking-tight text-slate-900 transition-colors group-hover:text-primary">
+          <h3 className="text-lg font-bold tracking-tight text-slate-900 dark:text-slate-100 transition-colors group-hover:text-primary">
             <Link href={`/portfolios/${portfolio.slug}`}>
               {portfolio.title}
             </Link>
           </h3>
           {portfolio.description ? (
-            <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-slate-600 sm:text-sm">
+            <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-slate-600 dark:text-slate-400 sm:text-sm">
               {portfolio.description}
             </p>
           ) : null}
         </div>
       </div>
 
-      <div className="flex items-center justify-between border-t border-slate-100 bg-slate-50/60 px-6 py-3.5 text-xs text-slate-500">
+      <div className="flex items-center justify-between border-t border-slate-100 dark:border-slate-800/80 bg-slate-50/60 dark:bg-slate-900/70 px-6 py-3.5 text-xs text-slate-500 dark:text-slate-400">
         <div className="flex flex-wrap items-center gap-3">
           {portfolio.client_name ? (
-            <span className="inline-flex items-center gap-1.5 font-semibold text-slate-700">
+            <span className="inline-flex items-center gap-1.5 font-semibold text-slate-700 dark:text-slate-300">
               <Briefcase className="size-3.5 text-primary" />
               {portfolio.client_name}
             </span>

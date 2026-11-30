@@ -20,7 +20,7 @@ export function VisionMissionSection({
   }
 
   return (
-    <section className="border-b border-slate-200/80 bg-[#F7F9F7] py-9 md:py-12">
+    <section className="border-b border-slate-200/80 dark:border-slate-800 bg-surface-subtle py-9 md:py-12">
       <Container>
         <div className="mb-6 max-w-2xl">
           <div className="mb-3 inline-flex items-center gap-2.5">
@@ -29,7 +29,7 @@ export function VisionMissionSection({
               {section?.subtitle ?? "Arah & Komitmen"}
             </span>
           </div>
-          <h2 className="text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
+          <h2 className="text-2xl font-extrabold tracking-tight text-slate-900 dark:text-slate-100 sm:text-3xl">
             {section?.title ?? "Visi & Misi"}
           </h2>
         </div>
@@ -40,7 +40,7 @@ export function VisionMissionSection({
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-            className="rounded-2xl bg-primary p-7 text-white shadow-md sm:p-10"
+            className="rounded-2xl bg-primary-solid p-7 text-white shadow-md sm:p-10"
           >
             <div className="inline-flex items-center gap-2 text-xs font-bold tracking-wider text-white/80 uppercase">
               <Compass className="size-4" />
@@ -65,16 +65,16 @@ export function VisionMissionSection({
                   delay: idx * 0.06,
                   ease: [0.22, 1, 0.36, 1],
                 }}
-                className="flex flex-col rounded-2xl border border-slate-200/90 bg-white p-6 shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-md"
+                className="flex flex-col rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-card p-6 shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-md"
               >
                 <span className="w-fit rounded-md bg-primary/10 px-2.5 py-0.5 text-[11px] font-bold tracking-wider text-primary uppercase tabular-nums">
                   Misi {String(idx + 1).padStart(2, "0")}
                 </span>
-                <h3 className="mt-3 text-base font-extrabold tracking-tight text-slate-900">
+                <h3 className="mt-3 text-base font-extrabold tracking-tight text-slate-900 dark:text-slate-100">
                   {item.title}
                 </h3>
                 {item.desc ? (
-                  <p className="mt-2 text-sm leading-relaxed text-slate-600">
+                  <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
                     {item.desc}
                   </p>
                 ) : null}

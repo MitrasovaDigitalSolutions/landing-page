@@ -32,7 +32,7 @@ export function ProductAccordionBody({
   return (
     <div className="space-y-3 pt-0.5">
       {service.short_desc ? (
-        <p className="text-[13px] leading-relaxed text-slate-600">
+        <p className="text-[13px] leading-relaxed text-slate-600 dark:text-slate-400">
           {service.short_desc}
         </p>
       ) : null}
@@ -46,7 +46,7 @@ export function ProductAccordionBody({
             {previewPoints.map((point) => (
               <li
                 key={point}
-                className="flex items-start gap-2.5 text-[13px] leading-snug text-slate-700"
+                className="flex items-start gap-2.5 text-[13px] leading-snug text-slate-700 dark:text-slate-300"
               >
                 <span className="mt-0.5 flex size-4 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
                   <Check className="size-2.5 stroke-[3]" />
@@ -64,7 +64,7 @@ export function ProductAccordionBody({
         </p>
       ) : null}
 
-      <div className="flex flex-wrap items-center justify-between gap-2.5 border-t border-slate-200/70 pt-3">
+      <div className="flex flex-wrap items-center justify-between gap-2.5 border-t border-slate-200/70 dark:border-slate-800 pt-3">
         <Link
           href={`/services/${service.slug}`}
           className="inline-flex items-center gap-1 text-xs font-bold text-primary no-underline! transition-colors hover:text-primary/80!"
@@ -76,7 +76,7 @@ export function ProductAccordionBody({
         <Button
           size="sm"
           nativeButton={false}
-          className="h-8 gap-1.5 rounded-lg px-3.5 text-xs font-semibold no-underline! hover:text-primary-foreground!"
+          className="h-8 gap-1.5 rounded-lg px-3.5 text-xs font-semibold text-white no-underline! hover:text-white!"
           render={<Link href="/kontak" />}
         >
           <span>Ajukan</span>

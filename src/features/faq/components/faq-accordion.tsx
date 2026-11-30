@@ -41,7 +41,7 @@ export function FaqSection({ faqs }: FaqSectionProps): React.JSX.Element | null 
   return (
     <section
       id="faq"
-      className="border-b border-slate-200/80 bg-slate-50/60 py-10 md:py-14"
+      className="border-b border-slate-200/80 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-900/70 py-10 md:py-14"
     >
       <Container className="grid grid-cols-1 gap-8 lg:grid-cols-12">
         <div className="lg:col-span-4">
@@ -63,8 +63,8 @@ export function FaqSection({ faqs }: FaqSectionProps): React.JSX.Element | null 
                 className={cn(
                   "rounded-lg border px-4 py-2.5 text-left text-xs font-semibold transition-all",
                   activeCategory === tab.slug
-                    ? "border-primary bg-primary text-white"
-                    : "border-slate-200 bg-white text-slate-600 hover:border-slate-300"
+                    ? "border-primary bg-primary-solid text-white"
+                    : "border-slate-200 dark:border-slate-800 bg-white dark:bg-card text-slate-600 dark:text-slate-400 hover:border-slate-300 dark:hover:border-slate-700"
                 )}
               >
                 {tab.name}
@@ -79,12 +79,12 @@ export function FaqSection({ faqs }: FaqSectionProps): React.JSX.Element | null 
               <AccordionItem
                 key={faq.id}
                 value={String(faq.id)}
-                className="rounded-xl border border-slate-200 bg-white px-6 py-1 shadow-2xs"
+                className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-card px-6 py-1 shadow-2xs"
               >
-                <AccordionTrigger className="text-left text-sm font-bold text-slate-900 hover:no-underline sm:text-base">
+                <AccordionTrigger className="text-left text-sm font-bold text-slate-900 dark:text-slate-100 hover:no-underline sm:text-base">
                   <span>{faq.question}</span>
                 </AccordionTrigger>
-                <AccordionContent className="text-sm leading-relaxed text-slate-600">
+                <AccordionContent className="text-sm leading-relaxed text-slate-600 dark:text-slate-400">
                   {faq.answer}
                 </AccordionContent>
               </AccordionItem>

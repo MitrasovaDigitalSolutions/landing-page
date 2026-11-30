@@ -30,7 +30,7 @@ export function ArticlesSection({
   return (
     <section
       id="articles"
-      className="border-b border-slate-200/80 bg-white py-8 md:py-12"
+      className="border-b border-slate-200/80 dark:border-slate-800 bg-white dark:bg-card py-8 md:py-12"
     >
       <Container>
         <SectionHeading
@@ -49,8 +49,8 @@ export function ArticlesSection({
               className={cn(
                 "rounded-xl border px-3.5 py-1.5 text-xs font-semibold transition-colors",
                 selectedCategory === "all"
-                  ? "border-primary bg-primary text-white"
-                  : "border-slate-200 bg-slate-50 text-slate-600 hover:border-primary/40 hover:text-primary"
+                  ? "border-primary bg-primary-solid text-white"
+                  : "border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/70 text-slate-600 dark:text-slate-400 hover:border-primary/40 hover:text-primary"
               )}
             >
               Semua Topik ({articles.length})
@@ -65,8 +65,8 @@ export function ArticlesSection({
                 className={cn(
                   "rounded-xl border px-3.5 py-1.5 text-xs font-semibold transition-colors",
                   selectedCategory === cat.slug
-                    ? "border-primary bg-primary text-white"
-                    : "border-slate-200 bg-slate-50 text-slate-600 hover:border-primary/40 hover:text-primary"
+                    ? "border-primary bg-primary-solid text-white"
+                    : "border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/70 text-slate-600 dark:text-slate-400 hover:border-primary/40 hover:text-primary"
                 )}
               >
                 {cat.name}

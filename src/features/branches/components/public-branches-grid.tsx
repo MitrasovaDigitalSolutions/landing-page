@@ -52,7 +52,7 @@ export function PublicBranchesGrid({
   ];
 
   return (
-    <section className="bg-white py-8 md:py-10">
+    <section className="bg-white dark:bg-card py-8 md:py-10">
       <Container>
         <div className="mb-5 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
           <div className="flex flex-wrap items-center gap-2">
@@ -66,8 +66,8 @@ export function PublicBranchesGrid({
                 className={cn(
                   "cursor-pointer rounded-full border px-4 py-1.5 text-xs font-semibold transition-colors",
                   filterKind === tab.id
-                    ? "border-primary bg-primary text-white"
-                    : "border-slate-200 bg-slate-50 text-slate-600 hover:border-primary/40 hover:text-primary"
+                    ? "border-primary bg-primary-solid text-white"
+                    : "border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/70 text-slate-600 dark:text-slate-400 hover:border-primary/40 hover:text-primary"
                 )}
               >
                 {tab.label} ({tab.count})
@@ -97,8 +97,8 @@ export function PublicBranchesGrid({
             ))}
           </div>
         ) : (
-          <div className="rounded-2xl border border-dashed border-slate-200 bg-slate-50/70 px-6 py-12 text-center">
-            <p className="text-sm font-semibold text-slate-700">
+          <div className="rounded-2xl border border-dashed border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/70 px-6 py-12 text-center">
+            <p className="text-sm font-semibold text-slate-700 dark:text-slate-300">
               Tidak ada kantor cabang yang sesuai dengan pencarian Anda.
             </p>
             <Button

@@ -22,14 +22,14 @@ export function NavbarProductsPanel({
     .filter((group) => group.items.length > 0);
 
   return (
-    <div className="grid w-[560px] grid-cols-12 gap-4 p-4 lg:w-[660px]">
+    <div className="grid w-[560px] max-w-[calc(100vw-2rem)] grid-cols-12 gap-4 p-4 lg:w-[660px]">
       <div className="col-span-5 flex flex-col justify-between rounded-xl border border-primary/15 bg-primary/5 p-4">
         <div className="space-y-2">
           <div className="inline-flex items-center gap-1.5 text-[11px] font-bold tracking-wider text-primary uppercase">
             <Layers className="size-3.5" />
             <span>Produk & Layanan</span>
           </div>
-          <p className="text-xs leading-relaxed text-slate-600">
+          <p className="text-xs leading-relaxed text-slate-600 dark:text-slate-400">
             Solusi simpanan & pinjaman terpercaya untuk mendukung kemandirian
             ekonomi anggota dan keluarga.
           </p>
@@ -47,7 +47,7 @@ export function NavbarProductsPanel({
           <NavigationMenuLink
             closeOnClick
             render={<Link href="/kontak" />}
-            className="justify-between rounded-lg px-2.5 py-1.5 text-xs font-semibold text-slate-700 hover:bg-white hover:text-primary"
+            className="justify-between rounded-lg px-2.5 py-1.5 text-xs font-semibold text-slate-700 dark:text-slate-300 hover:bg-white dark:hover:bg-slate-800 hover:text-primary"
           >
             <span>Konsultasi Produk</span>
             <ArrowRight className="size-3.5" />
@@ -68,7 +68,7 @@ export function NavbarProductsPanel({
                     key={service.id}
                     closeOnClick
                     render={<Link href={`/services/${service.slug}`} />}
-                    className="group justify-between rounded-lg px-2.5 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-100 hover:text-primary"
+                    className="group justify-between rounded-lg px-2.5 py-1.5 text-xs font-semibold text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary"
                   >
                     <span className="truncate">{service.name}</span>
                     <ArrowUpRight className="size-3.5 shrink-0 text-slate-400 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-primary" />
@@ -88,7 +88,7 @@ export function NavbarProductsPanel({
                   key={service.id}
                   closeOnClick
                   render={<Link href={`/services/${service.slug}`} />}
-                  className="group justify-between rounded-lg px-2.5 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-100 hover:text-primary"
+                  className="group justify-between rounded-lg px-2.5 py-1.5 text-xs font-semibold text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary"
                 >
                   <span className="truncate">{service.name}</span>
                   <ArrowUpRight className="size-3.5 shrink-0 text-slate-400 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-primary" />

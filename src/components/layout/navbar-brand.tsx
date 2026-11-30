@@ -41,10 +41,10 @@ export function NavbarBrand({
       {hasLogo ? (
         <div
           className={cn(
-            "relative size-9 shrink-0 overflow-hidden rounded-xl p-1 transition-all sm:size-10",
+            "relative size-9 shrink-0 overflow-hidden rounded-xl bg-white/95 dark:bg-card/95 p-1 transition-all sm:size-10",
             isOverHero
-              ? "border border-white/30 bg-white/95 shadow-xs"
-              : "border border-slate-200/80 bg-white"
+              ? "border border-white/30 shadow-xs"
+              : "ring-1 ring-slate-200/80 dark:ring-white/15"
           )}
         >
           <SmartImage
@@ -54,7 +54,7 @@ export function NavbarBrand({
             fill
             sizes="40px"
             className="object-contain"
-            fallbackClassName="bg-primary text-xs font-extrabold text-white"
+            fallbackClassName="bg-primary-solid text-xs font-extrabold text-white"
             fallback={<span>{initials}</span>}
           />
         </div>
@@ -64,7 +64,7 @@ export function NavbarBrand({
             "flex size-9 shrink-0 items-center justify-center rounded-xl text-xs font-extrabold transition-colors sm:size-10 sm:text-sm",
             isOverHero
               ? "border border-white/25 bg-white/15 text-white backdrop-blur-xs"
-              : "bg-primary text-white"
+              : "bg-primary-solid text-white"
           )}
         >
           {initials}
@@ -75,7 +75,7 @@ export function NavbarBrand({
         <span
           className={cn(
             "block truncate text-sm font-bold tracking-tight transition-colors sm:text-base",
-            isOverHero ? "text-white" : "text-slate-900"
+            isOverHero ? "text-white" : "text-slate-900 dark:text-slate-100"
           )}
         >
           {siteTitle}
@@ -84,7 +84,7 @@ export function NavbarBrand({
           <span
             className={cn(
               "hidden truncate text-[11px] font-medium transition-colors sm:block",
-              isOverHero ? "text-white/75" : "text-slate-500"
+              isOverHero ? "text-white/75" : "text-slate-500 dark:text-slate-400"
             )}
           >
             {tagline}

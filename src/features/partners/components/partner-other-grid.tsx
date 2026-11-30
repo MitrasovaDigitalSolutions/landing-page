@@ -16,9 +16,9 @@ export function PartnerOtherGrid({
   }
 
   return (
-    <section className="bg-slate-50/70 py-10 md:py-14">
+    <section className="bg-slate-50/70 dark:bg-slate-900/70 py-10 md:py-14">
       <Container>
-        <h2 className="mb-5 text-lg font-bold text-slate-900">
+        <h2 className="mb-5 text-lg font-bold text-slate-900 dark:text-slate-100">
           Mitra Resmi Lainnya
         </h2>
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
@@ -26,9 +26,9 @@ export function PartnerOtherGrid({
             <Link
               key={item.id}
               href={`/mitra/${item.id}`}
-              className="flex items-center gap-3 rounded-2xl border border-slate-200/90 bg-white p-3.5 shadow-2xs transition-all hover:border-primary/40 hover:shadow-md"
+              className="flex items-center gap-3 rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-card p-3.5 shadow-2xs transition-all hover:border-primary/40 hover:shadow-md"
             >
-              <div className="relative flex size-10 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-slate-100 bg-primary/5 p-1.5">
+              <div className="relative flex size-10 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-white/95 dark:bg-card/95 p-1.5 ring-1 ring-slate-200/80 dark:ring-white/15">
                 <SmartImage
                   src={item.logo_url}
                   fallbackPath={item.logo_path}
@@ -38,7 +38,7 @@ export function PartnerOtherGrid({
                   fallback={<Building2 className="size-5 text-primary" />}
                 />
               </div>
-              <span className="truncate text-sm font-bold text-slate-900">
+              <span className="truncate text-sm font-bold text-slate-900 dark:text-slate-100">
                 {item.name}
               </span>
             </Link>

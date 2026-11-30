@@ -7,6 +7,7 @@ import { useSyncExternalStore } from "react";
 import { NavbarBrand } from "@/components/layout/navbar-brand";
 import { NavbarMegaMenu } from "@/components/layout/navbar-mega-menu";
 import { NavbarMobile } from "@/components/layout/navbar-mobile";
+import { ThemeToggle } from "@/components/shared/theme-toggle";
 import { Button } from "@/components/ui/button";
 import type { NavItem } from "@/config/navigation";
 import { cn } from "@/lib/utils";
@@ -52,7 +53,7 @@ function getHeaderClassName(isHome: boolean, isScrolled: boolean): string {
     "sticky top-0 z-40 flex h-[76px] w-full items-center transition-all duration-300",
     isScrolled
       ? "px-3 sm:px-6"
-      : "border-b border-slate-200/80 bg-white/95 backdrop-blur-md"
+      : "border-b border-slate-200/80 dark:border-slate-800 bg-white/95 dark:bg-card/95 backdrop-blur-md"
   );
 }
 
@@ -83,7 +84,7 @@ export function SiteNavbar({
         className={cn(
           "mx-auto flex w-full items-center justify-between gap-4 transition-all duration-300",
           isScrolled
-            ? "h-16 max-w-6xl rounded-2xl border border-slate-200/80 bg-white/88 px-4 shadow-lg shadow-slate-900/[0.06] backdrop-blur-xl sm:px-6"
+            ? "h-16 max-w-6xl rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white/88 dark:bg-card/88 px-4 shadow-lg shadow-slate-900/[0.06] backdrop-blur-xl sm:px-6"
             : "h-[72px] max-w-7xl px-4 sm:px-6 lg:px-8"
         )}
       >
@@ -104,6 +105,8 @@ export function SiteNavbar({
         />
 
         <div className="hidden items-center gap-2 lg:flex">
+          <ThemeToggle isOverHero={isOverHero} />
+
           {waDigits ? (
             <Button
               variant="outline"
@@ -113,8 +116,8 @@ export function SiteNavbar({
               className={cn(
                 "size-9 rounded-full transition-colors",
                 isOverHero
-                  ? "border-white/25 bg-white/10 text-white backdrop-blur-xs hover:bg-white/20 hover:text-white"
-                  : "border-slate-200 bg-white text-slate-700 hover:border-primary/40 hover:text-primary"
+                  ? "border-white/25 bg-white/10 text-white backdrop-blur-xs hover:bg-white/20 dark:hover:bg-slate-800 hover:text-white"
+                  : "border-slate-200 bg-white text-slate-700 hover:border-primary/40 hover:text-primary dark:border-slate-800 dark:bg-card dark:text-slate-300 dark:hover:border-primary/50"
               )}
               render={
                 <a
@@ -151,18 +154,21 @@ export function SiteNavbar({
           ) : null}
         </div>
 
-        <NavbarMobile
-          siteTitle={siteTitle}
-          tagline={tagline}
-          logoUrl={settings.general?.logo_url}
-          logoPath={settings.general?.logo_path}
-          navItems={navItems}
-          serviceTypes={serviceTypes}
-          services={services}
-          contact={settings.contact}
-          contactHref={contactHref}
-          isOverHero={isOverHero}
-        />
+        <div className="flex items-center gap-2 lg:hidden">
+          <ThemeToggle isOverHero={isOverHero} />
+          <NavbarMobile
+            siteTitle={siteTitle}
+            tagline={tagline}
+            logoUrl={settings.general?.logo_url}
+            logoPath={settings.general?.logo_path}
+            navItems={navItems}
+            serviceTypes={serviceTypes}
+            services={services}
+            contact={settings.contact}
+            contactHref={contactHref}
+            isOverHero={isOverHero}
+          />
+        </div>
       </div>
     </header>
   );

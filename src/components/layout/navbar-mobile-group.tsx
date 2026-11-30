@@ -20,13 +20,13 @@ export function NavbarMobileGroup({
   const [expanded, setExpanded] = useState(false);
 
   return (
-    <div className="rounded-xl border border-slate-200/80 bg-slate-50/60">
+    <div className="rounded-xl border border-slate-200/80 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-900/70">
       <button
         type="button"
         onClick={() => {
           setExpanded((prev) => !prev);
         }}
-        className="flex w-full cursor-pointer items-center justify-between px-3.5 py-2.5 text-sm font-semibold text-slate-800"
+        className="flex w-full cursor-pointer items-center justify-between px-3.5 py-2.5 text-sm font-semibold text-slate-800 dark:text-slate-200"
       >
         <span>{label}</span>
         <ChevronDown
@@ -38,7 +38,7 @@ export function NavbarMobileGroup({
       </button>
 
       {expanded ? (
-        <div className="flex flex-col gap-0.5 border-t border-slate-200/70 px-3 py-2.5">
+        <div className="flex flex-col gap-0.5 border-t border-slate-200/70 dark:border-slate-800 px-3 py-2.5">
           {items.map((child) =>
             child.isExternal ? (
               <a
@@ -47,7 +47,7 @@ export function NavbarMobileGroup({
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={onNavigate}
-                className="flex items-center justify-between rounded-lg px-2.5 py-2 text-xs font-semibold text-slate-700 transition-colors hover:bg-white hover:text-primary"
+                className="flex items-center justify-between rounded-lg px-2.5 py-2 text-xs font-semibold text-slate-700 dark:text-slate-300 transition-colors hover:bg-white dark:hover:bg-slate-800 hover:text-primary"
               >
                 <span>{child.label}</span>
                 <ArrowUpRight className="size-3.5 text-slate-400" />
@@ -57,7 +57,7 @@ export function NavbarMobileGroup({
                 key={`${child.label}-${child.href}`}
                 href={child.href}
                 onClick={onNavigate}
-                className="rounded-lg px-2.5 py-2 text-xs font-semibold text-slate-700 transition-colors hover:bg-white hover:text-primary"
+                className="rounded-lg px-2.5 py-2 text-xs font-semibold text-slate-700 dark:text-slate-300 transition-colors hover:bg-white dark:hover:bg-slate-800 hover:text-primary"
               >
                 {child.label}
               </Link>

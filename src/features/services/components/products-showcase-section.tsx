@@ -37,7 +37,7 @@ export function ProductsShowcaseSection({
   return (
     <section
       id={sectionId}
-      className="border-b border-slate-200/80 bg-[#F7F9F7] py-10 md:py-14"
+      className="border-b border-slate-200/80 dark:border-slate-800 bg-surface-subtle py-10 md:py-14"
     >
       <Container>
         <SectionHeading
@@ -50,7 +50,7 @@ export function ProductsShowcaseSection({
                 variant="outline"
                 size="sm"
                 nativeButton={false}
-                className="h-10 gap-2 rounded-xl border-slate-300 bg-white px-4 text-xs font-bold text-slate-800 hover:border-primary/40 hover:text-primary"
+                className="h-10 gap-2 rounded-xl border-slate-300 dark:border-slate-700 bg-white dark:bg-card px-4 text-xs font-bold text-slate-800 dark:text-slate-200 hover:border-primary/40 hover:text-primary"
                 render={<Link href={ctaUrl} />}
               >
                 <span>{ctaLabel}</span>

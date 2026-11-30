@@ -24,7 +24,7 @@ export function ProfileStrategyTabs({
   const defaultTab = strategyItems.length > 0 ? "strategi" : "program";
 
   return (
-    <section className="border-b border-slate-200/80 bg-white py-9 md:py-12">
+    <section className="border-b border-slate-200/80 dark:border-slate-800 bg-white dark:bg-card py-9 md:py-12">
       <Container>
         <div className="mb-6 max-w-2xl">
           <div className="mb-3 inline-flex items-center gap-2.5">
@@ -33,17 +33,17 @@ export function ProfileStrategyTabs({
               Implementasi Nyata
             </span>
           </div>
-          <h2 className="text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
+          <h2 className="text-2xl font-extrabold tracking-tight text-slate-900 dark:text-slate-100 sm:text-3xl">
             Strategi & Program Kerja
           </h2>
-          <p className="mt-2 text-sm leading-relaxed text-slate-600 sm:text-base">
+          <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-400 sm:text-base">
             Pilar strategis dan inisiatif nyata koperasi dalam melayani anggota
             dan menggerakkan ekonomi lokal.
           </p>
         </div>
 
         <Tabs defaultValue={defaultTab} className="gap-6">
-          <TabsList className="bg-slate-100">
+          <TabsList className="bg-slate-100 dark:bg-slate-800/80">
             {strategyItems.length > 0 ? (
               <TabsTrigger value="strategi" className="text-xs font-bold sm:text-sm">
                 {strategySection?.title ?? "Strategi"}

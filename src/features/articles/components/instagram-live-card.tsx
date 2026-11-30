@@ -27,18 +27,18 @@ export function InstagramLiveCard({
   const typeLabel = getMediaTypeLabel(item.media_type);
 
   return (
-    <article className="flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-xs transition-[border-color,box-shadow] duration-200 hover:border-primary/45 hover:shadow-md hover:shadow-primary/[0.08] hover:ring-1 hover:ring-primary/20">
-      <div className="flex items-center justify-between border-b border-slate-100 px-4 py-2.5">
-        <div className="flex items-center gap-2 text-xs font-bold text-slate-800">
+    <article className="flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-card shadow-xs transition-[border-color,box-shadow] duration-200 hover:border-primary/45 hover:shadow-md hover:shadow-primary/[0.08] hover:ring-1 hover:ring-primary/20">
+      <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800/80 px-4 py-2.5">
+        <div className="flex items-center gap-2 text-xs font-bold text-slate-800 dark:text-slate-200">
           <Camera className="size-3.5 text-primary" />
           <span>@{handle}</span>
         </div>
-        <span className="rounded-md bg-slate-100 px-2 py-0.5 text-[10px] font-bold tracking-wider text-slate-600 uppercase">
+        <span className="rounded-md bg-slate-100 dark:bg-slate-800/80 px-2 py-0.5 text-[10px] font-bold tracking-wider text-slate-600 dark:text-slate-400 uppercase">
           {typeLabel}
         </span>
       </div>
 
-      <div className="relative aspect-[4/3] w-full overflow-hidden border-b border-slate-100 bg-slate-100">
+      <div className="relative aspect-[4/3] w-full overflow-hidden border-b border-slate-100 dark:border-slate-800/80 bg-slate-100 dark:bg-slate-800/80">
         <SmartImage
           src={imageSrc}
           alt={item.caption?.slice(0, 80) ?? `Postingan @${handle}`}
@@ -58,11 +58,11 @@ export function InstagramLiveCard({
           </div>
         ) : null}
 
-        <p className="line-clamp-3 flex-1 text-xs leading-relaxed text-slate-600 sm:text-sm">
+        <p className="line-clamp-3 flex-1 text-xs leading-relaxed text-slate-600 dark:text-slate-400 sm:text-sm">
           {item.caption ?? `Publikasi resmi dari akun @${handle}.`}
         </p>
 
-        <div className="mt-4 border-t border-slate-100 pt-3">
+        <div className="mt-4 border-t border-slate-100 dark:border-slate-800/80 pt-3">
           <a
             href={item.permalink}
             target="_blank"

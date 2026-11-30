@@ -16,7 +16,7 @@ export function FooterContact({
   ].filter((item) => Boolean(item.value));
 
   return (
-    <div className="space-y-3.5 text-sm text-slate-600">
+    <div className="space-y-3.5 text-sm text-slate-600 dark:text-slate-400">
       {items.map((item, idx) => {
         const Icon = item.icon;
         return (

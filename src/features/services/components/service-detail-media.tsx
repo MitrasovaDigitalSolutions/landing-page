@@ -48,8 +48,8 @@ export function ServiceDetailMedia({
   const firstSlide = slides[0];
   if (!firstSlide) {
     return (
-      <div className="overflow-hidden rounded-3xl border border-slate-200/90 bg-white shadow-sm lg:col-span-6">
-        <div className="flex aspect-4/3 w-full flex-col items-center justify-center gap-2 bg-slate-50 text-slate-400">
+      <div className="overflow-hidden rounded-3xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-card shadow-sm lg:col-span-6">
+        <div className="flex aspect-4/3 w-full flex-col items-center justify-center gap-2 bg-slate-50 dark:bg-slate-900/70 text-slate-400">
           <DynamicIcon
             name={iconName}
             fallback={Package}
@@ -73,9 +73,9 @@ export function ServiceDetailMedia({
   );
 
   return (
-    <div className="overflow-hidden rounded-3xl border border-slate-200/90 bg-white shadow-lg shadow-slate-900/[0.04] lg:col-span-6">
-      <div className="flex items-center justify-between gap-2 border-b border-slate-100 bg-slate-50/70 px-4 py-2.5">
-        <span className="inline-flex items-center gap-1.5 text-[11px] font-bold tracking-wider text-slate-500 uppercase">
+    <div className="overflow-hidden rounded-3xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-card shadow-lg shadow-slate-900/[0.04] lg:col-span-6">
+      <div className="flex items-center justify-between gap-2 border-b border-slate-100 dark:border-slate-800/80 bg-slate-50/70 dark:bg-slate-900/70 px-4 py-2.5">
+        <span className="inline-flex items-center gap-1.5 text-[11px] font-bold tracking-wider text-slate-500 dark:text-slate-400 uppercase">
           <FileImage className="size-3.5 text-primary" />
           <span>Rincian Visual Produk</span>
         </span>
@@ -109,8 +109,8 @@ export function ServiceDetailMedia({
         onSelect={setActiveIndex}
       />
 
-      <div className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 bg-white px-4 py-3">
-        <span className="min-w-0 truncate text-xs font-semibold text-slate-700">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 dark:border-slate-800/80 bg-white dark:bg-card px-4 py-3">
+        <span className="min-w-0 truncate text-xs font-semibold text-slate-700 dark:text-slate-300">
           {service.name}
         </span>
 
@@ -121,7 +121,7 @@ export function ServiceDetailMedia({
               setLightboxOpen(true);
             }}
             aria-label={`Perbesar gambar ${service.name}`}
-            className="inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 text-xs font-semibold text-slate-700 transition-colors hover:border-primary/40 hover:text-primary"
+            className="inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-card px-3 text-xs font-semibold text-slate-700 dark:text-slate-300 transition-colors hover:border-primary/40 hover:text-primary"
           >
             <Expand className="size-3.5" />
             <span>Perbesar</span>

@@ -22,7 +22,7 @@ export function BusinessUnitActions({
   }
 
   return (
-    <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-slate-100 pt-3">
+    <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-slate-100 dark:border-slate-800/80 pt-3">
       {unitUrl ? (
         <Button
           size="xs"
@@ -43,7 +43,7 @@ export function BusinessUnitActions({
           variant="outline"
           size="xs"
           nativeButton={false}
-          className="h-8 gap-1.5 rounded-lg border-slate-200 px-3 text-xs font-semibold text-slate-700 hover:border-primary/40 hover:text-primary"
+          className="h-8 gap-1.5 rounded-lg border-slate-200 dark:border-slate-800 px-3 text-xs font-semibold text-slate-700 dark:text-slate-300 hover:border-primary/40 hover:text-primary"
           render={
             <a
               href={buildMapsUrl(address, unitName)}

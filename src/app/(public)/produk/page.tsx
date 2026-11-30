@@ -128,7 +128,7 @@ export default async function ProdukPage(): Promise<React.JSX.Element> {
       ) : (
         <section
           id="katalog"
-          className="border-b border-slate-200/80 bg-[#F7F9F7] py-10 md:py-14"
+          className="border-b border-slate-200/80 dark:border-slate-800 bg-surface-subtle py-10 md:py-14"
         >
           <Container>
             <SectionHeading
@@ -143,7 +143,7 @@ export default async function ProdukPage(): Promise<React.JSX.Element> {
                 enableCategoryFilter
               />
             ) : (
-              <div className="rounded-2xl border border-slate-200 bg-white p-10 text-center text-sm text-slate-500">
+              <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-card p-10 text-center text-sm text-slate-500 dark:text-slate-400">
                 Belum ada produk yang tersedia saat ini.
               </div>
             )}

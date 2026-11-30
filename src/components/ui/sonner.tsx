@@ -8,11 +8,14 @@ import {
   OctagonXIcon,
   Loader2Icon,
 } from "lucide-react";
+import { useTheme } from "@/providers/theme-provider";
 
 const Toaster = ({ ...props }: ToasterProps): React.JSX.Element => {
+  const { resolvedTheme } = useTheme();
+
   return (
     <Sonner
-      theme="light"
+      theme={resolvedTheme}
       className="toaster group"
       icons={{
         success: <CircleCheckIcon className="size-4" />,

@@ -23,7 +23,7 @@ export function SiteFooter({
   const tagline = settings.general?.tagline ?? "";
 
   return (
-    <footer className="border-t border-slate-200 bg-[#F7F9F7] pt-10 pb-8 text-slate-600">
+    <footer className="border-t border-slate-200 dark:border-slate-800 bg-surface-subtle pt-10 pb-8 text-slate-600 dark:text-slate-400">
       <Container>
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
           <div className="lg:col-span-5">
@@ -38,7 +38,7 @@ export function SiteFooter({
           </div>
 
           <div className="lg:col-span-3">
-            <h4 className="text-xs font-bold tracking-wider text-slate-900 uppercase">
+            <h4 className="text-xs font-bold tracking-wider text-slate-900 dark:text-slate-100 uppercase">
               Navigasi Utama
             </h4>
             <ul className="mt-4 space-y-2.5">
@@ -49,7 +49,7 @@ export function SiteFooter({
                       href={item.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 text-sm font-medium text-slate-600 transition-colors hover:text-primary"
+                      className="inline-flex items-center gap-1 text-sm font-medium text-slate-600 dark:text-slate-400 transition-colors hover:text-primary"
                     >
                       <span>{item.label}</span>
                       <ArrowUpRight className="size-3.5 opacity-70" />
@@ -57,7 +57,7 @@ export function SiteFooter({
                   ) : (
                     <Link
                       href={item.href}
-                      className="text-sm font-medium text-slate-600 transition-colors hover:text-primary"
+                      className="text-sm font-medium text-slate-600 dark:text-slate-400 transition-colors hover:text-primary"
                     >
                       {item.label}
                     </Link>
@@ -68,7 +68,7 @@ export function SiteFooter({
           </div>
 
           <div className="lg:col-span-4">
-            <h4 className="text-xs font-bold tracking-wider text-slate-900 uppercase">
+            <h4 className="text-xs font-bold tracking-wider text-slate-900 dark:text-slate-100 uppercase">
               Kantor & Layanan
             </h4>
             <div className="mt-4">
@@ -77,7 +77,7 @@ export function SiteFooter({
           </div>
         </div>
 
-        <div className="mt-8 flex flex-col items-center justify-between gap-4 border-t border-slate-200/80 pt-6 text-xs text-slate-500 sm:flex-row">
+        <div className="mt-8 flex flex-col items-center justify-between gap-4 border-t border-slate-200/80 dark:border-slate-800 pt-6 text-xs text-slate-500 dark:text-slate-400 sm:flex-row">
           <FooterCopyright
             siteTitle={siteTitle}
             copyright={settings.legal?.copyright}

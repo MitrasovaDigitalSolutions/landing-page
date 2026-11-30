@@ -25,9 +25,9 @@ export function WhatsappFab({
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Hubungi kami via WhatsApp"
-      className="fixed right-6 bottom-6 z-50 flex size-14 items-center justify-center rounded-full bg-emerald-500 text-white shadow-xl transition-all duration-300 hover:scale-110 hover:bg-emerald-600 focus:ring-4 focus:ring-emerald-300 focus:outline-hidden"
+      className="fixed right-4 bottom-4 z-50 mb-[env(safe-area-inset-bottom)] flex size-12 items-center justify-center rounded-full bg-emerald-500 text-white shadow-xl transition-all duration-300 hover:scale-110 hover:bg-emerald-600 focus:ring-4 focus:ring-emerald-300 focus:outline-hidden sm:right-6 sm:bottom-6 sm:size-14 dark:focus:ring-emerald-700"
     >
-      <MessageCircle className="size-7" />
+      <MessageCircle className="size-6 sm:size-7" />
     </a>
   );
 }

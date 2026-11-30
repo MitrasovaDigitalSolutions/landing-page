@@ -194,7 +194,7 @@ export default async function ServiceDetailPage({
       {showContactSection ? (
         <section
           id="konsultasi"
-          className="border-t border-slate-200/80 bg-[#F7F9F7] py-10 md:py-14"
+          className="border-t border-slate-200/80 dark:border-slate-800 bg-surface-subtle py-10 md:py-14"
         >
           <Container>
             <InquiryForm

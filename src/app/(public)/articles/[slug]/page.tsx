@@ -111,11 +111,11 @@ export default async function ArticleDetailPage({
   return (
     <div>
       <JsonLd data={structuredData} />
-      <article className="border-b border-slate-200 bg-white py-14 md:py-20">
+      <article className="border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-card py-14 md:py-20">
         <Container size="narrow">
           <Link
             href="/berita"
-            className="inline-flex items-center gap-2 text-xs font-semibold text-slate-600 transition-colors hover:text-primary"
+            className="inline-flex items-center gap-2 text-xs font-semibold text-slate-600 dark:text-slate-400 transition-colors hover:text-primary"
           >
             <ArrowLeft className="size-3.5" />
             <span>Kembali ke Artikel & Berita</span>
@@ -128,17 +128,17 @@ export default async function ArticleDetailPage({
               </span>
             ) : null}
 
-            <h1 className="mt-4 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl lg:text-5xl">
+            <h1 className="mt-4 text-3xl font-extrabold tracking-tight text-slate-900 dark:text-slate-100 sm:text-4xl lg:text-5xl">
               {article.title}
             </h1>
 
-            <p className="mt-5 border-b border-slate-200 pb-6 text-xs font-semibold text-slate-500">
+            <p className="mt-5 border-b border-slate-200 dark:border-slate-800 pb-6 text-xs font-semibold text-slate-500 dark:text-slate-400">
               {dateText ? `${dateText} • ` : ""}Oleh {authorName}
             </p>
           </div>
 
           {hasImage ? (
-            <div className="relative mt-8 aspect-16/9 w-full overflow-hidden rounded-2xl border border-slate-200 bg-sky-50">
+            <div className="relative mt-8 aspect-16/9 w-full overflow-hidden rounded-2xl border border-slate-200 dark:border-slate-800 bg-sky-50 dark:bg-sky-950/40">
               <SmartImage
                 src={article.thumbnail_url}
                 fallbackPath={article.thumbnail_path}
@@ -150,7 +150,7 @@ export default async function ArticleDetailPage({
           ) : null}
 
           {article.excerpt ? (
-            <p className="mt-8 rounded-r-xl border-l-4 border-primary bg-primary/5 p-4 text-base font-medium leading-relaxed text-slate-700">
+            <p className="mt-8 rounded-r-xl border-l-4 border-primary bg-primary/5 p-4 text-base font-medium leading-relaxed text-slate-700 dark:text-slate-300">
               {article.excerpt}
             </p>
           ) : null}
@@ -165,9 +165,9 @@ export default async function ArticleDetailPage({
       </article>
 
       {relatedArticles.length > 0 ? (
-        <section className="bg-slate-50 py-14 md:py-20">
+        <section className="bg-slate-50 dark:bg-slate-900/70 py-14 md:py-20">
           <Container>
-            <h2 className="mb-8 text-2xl font-bold text-slate-900">
+            <h2 className="mb-8 text-2xl font-bold text-slate-900 dark:text-slate-100">
               Artikel & Publikasi Lainnya
             </h2>
             <div className="grid grid-cols-1 gap-6 md:grid-cols-3">

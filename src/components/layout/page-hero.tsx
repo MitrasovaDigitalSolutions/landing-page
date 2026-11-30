@@ -13,9 +13,9 @@ function getStatsGridClass(count: number): string {
     return "grid-cols-1";
   }
   if (count === 2) {
-    return "grid-cols-2";
+    return "grid-cols-1 sm:grid-cols-2";
   }
-  return "grid-cols-3";
+  return "grid-cols-1 sm:grid-cols-3";
 }
 
 export function PageHero({
@@ -25,7 +25,7 @@ export function PageHero({
   stats = [],
 }: PageHeroProps): React.JSX.Element {
   return (
-    <section className="border-b border-slate-200/80 bg-gradient-to-b from-[#F4F8F5] to-white py-7 md:py-10">
+    <section className="border-b border-slate-200/80 dark:border-slate-800 bg-gradient-to-b from-surface-hero to-white dark:to-background py-7 md:py-10">
       <Container>
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <div className="max-w-2xl">
@@ -38,12 +38,12 @@ export function PageHero({
               </div>
             ) : null}
 
-            <h1 className="text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl lg:text-4xl lg:leading-[1.15]">
+            <h1 className="text-2xl font-extrabold tracking-tight text-slate-900 dark:text-slate-100 sm:text-3xl lg:text-4xl lg:leading-[1.15]">
               {title}
             </h1>
 
             {description ? (
-              <p className="mt-2.5 text-sm leading-relaxed text-slate-600 sm:text-base">
+              <p className="mt-2.5 text-sm leading-relaxed text-slate-600 dark:text-slate-400 sm:text-base">
                 {description}
               </p>
             ) : null}
@@ -51,7 +51,7 @@ export function PageHero({
 
           {stats.length > 0 ? (
             <dl
-              className={`grid ${getStatsGridClass(stats.length)} divide-x divide-slate-200/80 rounded-2xl border border-slate-200/80 bg-white shadow-xs`}
+              className={`grid ${getStatsGridClass(stats.length)} divide-y divide-slate-200/80 rounded-2xl border border-slate-200/80 bg-white shadow-xs sm:divide-x sm:divide-y-0 dark:divide-slate-800 dark:border-slate-800 dark:bg-card`}
             >
               {stats.map((stat) => (
                 <div
@@ -61,7 +61,7 @@ export function PageHero({
                   <dd className="text-xl font-extrabold tracking-tight text-primary tabular-nums sm:text-2xl">
                     {stat.value}
                   </dd>
-                  <dt className="mt-0.5 text-[11px] font-semibold tracking-wide text-slate-500 uppercase">
+                  <dt className="mt-0.5 text-[11px] font-semibold tracking-wide text-slate-500 dark:text-slate-400 uppercase">
                     {stat.label}
                   </dt>
                 </div>

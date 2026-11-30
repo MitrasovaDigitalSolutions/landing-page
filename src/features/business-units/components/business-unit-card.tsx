@@ -108,9 +108,9 @@ export function BusinessUnitCard({
         delay: Math.min(index, 5) * 0.04,
         ease: [0.22, 1, 0.36, 1],
       }}
-      className="flex flex-col overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-xs transition-[border-color,box-shadow] duration-200 hover:border-primary/45 hover:shadow-md hover:shadow-primary/[0.08] hover:ring-1 hover:ring-primary/20 sm:flex-row"
+      className="flex flex-col overflow-hidden rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-card shadow-xs transition-[border-color,box-shadow] duration-200 hover:border-primary/45 hover:shadow-md hover:shadow-primary/[0.08] hover:ring-1 hover:ring-primary/20 sm:flex-row"
     >
-      <div className="relative aspect-[16/10] w-full shrink-0 overflow-hidden border-b border-slate-100 bg-slate-100 sm:aspect-auto sm:w-44 sm:border-r sm:border-b-0 md:w-52">
+      <div className="relative aspect-[16/10] w-full shrink-0 overflow-hidden border-b border-slate-100 dark:border-slate-800/80 bg-slate-100 dark:bg-slate-800/80 sm:aspect-auto sm:w-44 sm:border-r sm:border-b-0 md:w-52">
         <SmartImage
           src={activePhoto}
           alt={unit.name}
@@ -127,7 +127,7 @@ export function BusinessUnitCard({
               type="button"
               aria-label="Foto unit sebelumnya"
               onClick={handlePrevPhoto}
-              className="cursor-pointer rounded-full p-0.5 hover:bg-white/20"
+              className="cursor-pointer rounded-full p-0.5 hover:bg-white/20 dark:hover:bg-slate-800"
             >
               <ChevronLeft className="size-3" />
             </button>
@@ -138,7 +138,7 @@ export function BusinessUnitCard({
               type="button"
               aria-label="Foto unit berikutnya"
               onClick={handleNextPhoto}
-              className="cursor-pointer rounded-full p-0.5 hover:bg-white/20"
+              className="cursor-pointer rounded-full p-0.5 hover:bg-white/20 dark:hover:bg-slate-800"
             >
               <ChevronRight className="size-3" />
             </button>
@@ -160,12 +160,12 @@ export function BusinessUnitCard({
             ) : null}
           </div>
 
-          <h3 className="mt-2 text-base font-extrabold tracking-tight text-slate-900">
+          <h3 className="mt-2 text-base font-extrabold tracking-tight text-slate-900 dark:text-slate-100">
             {unit.name}
           </h3>
 
           {address || phone ? (
-            <div className="mt-2.5 space-y-1.5 text-xs text-slate-600">
+            <div className="mt-2.5 space-y-1.5 text-xs text-slate-600 dark:text-slate-400">
               {address ? (
                 <p className="flex items-start gap-2 leading-relaxed">
                   <MapPin className="mt-0.5 size-3.5 shrink-0 text-primary" />
@@ -175,7 +175,7 @@ export function BusinessUnitCard({
               {phone ? (
                 <a
                   href={`tel:${phone.replaceAll(/[^0-9+]/g, "")}`}
-                  className="flex items-center gap-2 font-semibold text-slate-700 transition-colors hover:text-primary"
+                  className="flex items-center gap-2 font-semibold text-slate-700 dark:text-slate-300 transition-colors hover:text-primary"
                 >
                   <Phone className="size-3.5 shrink-0 text-primary" />
                   <span>{phone}</span>

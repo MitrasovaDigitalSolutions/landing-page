@@ -77,7 +77,7 @@ export default async function PublicLayout({
   ];
 
   return (
-    <div className="flex min-h-screen flex-col bg-white">
+    <div className="flex min-h-dvh flex-col bg-background text-foreground">
       <JsonLd data={structuredData} />
       <SiteNavbar
         config={config}

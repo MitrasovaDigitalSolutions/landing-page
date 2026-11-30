@@ -17,7 +17,7 @@ export function PortfolioSection({
   return (
     <section
       id="portfolios"
-      className="border-b border-slate-200/80 bg-white py-10 md:py-14"
+      className="border-b border-slate-200/80 dark:border-slate-800 bg-white dark:bg-card py-10 md:py-14"
     >
       <Container>
         <SectionHeading

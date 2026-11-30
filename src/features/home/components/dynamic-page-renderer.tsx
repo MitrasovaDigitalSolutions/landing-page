@@ -60,7 +60,7 @@ function renderHeroSection(
     const imageLabel = section.payload?.image_label;
     const imageCaption = section.payload?.image_caption;
     return (
-      <section className="border-b border-slate-200/80 bg-gradient-to-b from-[#F4F8F5] to-white py-8 md:py-12">
+      <section className="border-b border-slate-200/80 dark:border-slate-800 bg-gradient-to-b from-surface-hero to-white dark:to-background py-8 md:py-12">
         <Container className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
           <div className="lg:col-span-6">
             <div className="mb-2.5 inline-flex items-center gap-2.5">
@@ -69,17 +69,17 @@ function renderHeroSection(
                 {badge}
               </span>
             </div>
-            <h1 className="text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl lg:text-4xl">
+            <h1 className="text-2xl font-extrabold tracking-tight text-slate-900 dark:text-slate-100 sm:text-3xl lg:text-4xl">
               {title}
             </h1>
             {section.body ? (
-              <p className="mt-3 text-sm leading-relaxed text-slate-600 sm:text-base">
+              <p className="mt-3 text-sm leading-relaxed text-slate-600 dark:text-slate-400 sm:text-base">
                 {section.body}
               </p>
             ) : null}
           </div>
 
-          <figure className="overflow-hidden rounded-2xl border border-slate-200/80 bg-slate-100 shadow-sm lg:col-span-6">
+          <figure className="overflow-hidden rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-slate-100 dark:bg-slate-800/80 shadow-sm lg:col-span-6">
             <div className="relative aspect-16/10 w-full">
               <SmartImage
                 src={imageUrl}
@@ -91,11 +91,11 @@ function renderHeroSection(
               />
             </div>
             {imageLabel || imageCaption ? (
-              <figcaption className="flex items-start gap-2 border-t border-slate-200/80 bg-white px-4 py-3 text-xs text-slate-600">
+              <figcaption className="flex items-start gap-2 border-t border-slate-200/80 dark:border-slate-800 bg-white dark:bg-card px-4 py-3 text-xs text-slate-600 dark:text-slate-400">
                 <MapPin className="mt-0.5 size-4 shrink-0 text-primary" />
                 <div>
                   {imageLabel ? (
-                    <p className="font-bold text-slate-900">{imageLabel}</p>
+                    <p className="font-bold text-slate-900 dark:text-slate-100">{imageLabel}</p>
                   ) : null}
                   {imageCaption ? <p className="mt-0.5">{imageCaption}</p> : null}
                 </div>
@@ -191,9 +191,9 @@ export function DynamicPageRenderer({
           title={page.title}
           description={page.meta_desc}
         />
-        <section className="bg-white py-12">
+        <section className="bg-white dark:bg-card py-12">
           <Container>
-            <p className="rounded-2xl border border-dashed border-slate-200 bg-slate-50/70 p-8 text-center text-sm text-slate-500">
+            <p className="rounded-2xl border border-dashed border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/70 p-8 text-center text-sm text-slate-500 dark:text-slate-400">
               Konten untuk halaman ini sedang dipersiapkan.
             </p>
           </Container>

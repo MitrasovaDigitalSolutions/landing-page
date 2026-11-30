@@ -40,11 +40,11 @@ export function ProductCarousel({
 
       <CarouselPrevious
         aria-label="Produk sebelumnya"
-        className="left-2.5 border-slate-200 bg-white/95 text-slate-700 shadow-md hover:bg-white hover:text-primary disabled:opacity-0"
+        className="left-2.5 border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-card/95 text-slate-700 dark:text-slate-300 shadow-md hover:bg-white dark:hover:bg-slate-800 hover:text-primary disabled:opacity-0"
       />
       <CarouselNext
         aria-label="Produk berikutnya"
-        className="right-2.5 border-slate-200 bg-white/95 text-slate-700 shadow-md hover:bg-white hover:text-primary disabled:opacity-0"
+        className="right-2.5 border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-card/95 text-slate-700 dark:text-slate-300 shadow-md hover:bg-white dark:hover:bg-slate-800 hover:text-primary disabled:opacity-0"
       />
     </Carousel>
   );

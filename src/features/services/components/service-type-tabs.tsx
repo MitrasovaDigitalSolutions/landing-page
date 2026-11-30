@@ -20,7 +20,7 @@ export function ServiceTypeTabs({
 
   return (
     <div className="mb-5 space-y-3">
-      <div className="flex flex-wrap items-center gap-2 border-b border-slate-200 pb-3.5">
+      <div className="flex flex-wrap items-center gap-2 border-b border-slate-200 dark:border-slate-800 pb-3.5">
         <button
           type="button"
           onClick={() => {
@@ -29,8 +29,8 @@ export function ServiceTypeTabs({
           className={cn(
             "inline-flex items-center gap-2 rounded-xl border px-4 py-2 text-xs font-semibold transition-all sm:text-sm",
             selectedTypeSlug === "all"
-              ? "border-primary bg-primary text-white shadow-sm shadow-primary/20"
-              : "border-slate-200 bg-white text-slate-600 hover:border-primary/40 hover:text-primary"
+              ? "border-primary bg-primary-solid text-white shadow-sm shadow-primary/20"
+              : "border-slate-200 dark:border-slate-800 bg-white dark:bg-card text-slate-600 dark:text-slate-400 hover:border-primary/40 hover:text-primary"
           )}
         >
           <Layers className="size-4" />
@@ -54,8 +54,8 @@ export function ServiceTypeTabs({
               className={cn(
                 "inline-flex items-center gap-2 rounded-xl border px-4 py-2 text-xs font-semibold transition-all sm:text-sm",
                 isSelected
-                  ? "border-primary bg-primary text-white shadow-sm shadow-primary/20"
-                  : "border-slate-200 bg-white text-slate-600 hover:border-primary/40 hover:text-primary"
+                  ? "border-primary bg-primary-solid text-white shadow-sm shadow-primary/20"
+                  : "border-slate-200 dark:border-slate-800 bg-white dark:bg-card text-slate-600 dark:text-slate-400 hover:border-primary/40 hover:text-primary"
               )}
             >
               <DynamicIcon name={type.icon ?? type.slug} className="size-4" />
@@ -71,7 +71,7 @@ export function ServiceTypeTabs({
       </div>
 
       {activeType?.description ? (
-        <p className="text-xs font-medium text-slate-500 sm:text-sm">
+        <p className="text-xs font-medium text-slate-500 dark:text-slate-400 sm:text-sm">
           {activeType.description}
         </p>
       ) : null}

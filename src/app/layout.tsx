@@ -10,9 +10,8 @@ import {
   resolveSiteUrl,
   toAbsoluteSiteUrl,
 } from "@/lib/seo";
-import { ProgressProvider } from "@/providers/progress-provider";
-import { QueryProvider } from "@/providers/query-provider";
-import { SiteProvider } from "@/providers/site-provider";
+import { buildThemeInitScript, THEME_STORAGE_KEY } from "@/lib/theme";
+import { AppProviders } from "@/providers/app-providers";
 import { getSiteSettings } from "@/services/api/settings.service";
 import { generateBrandCssVariables } from "@/utils/color";
 import { resolveMediaUrl } from "@/utils/media";
@@ -113,18 +112,22 @@ export default async function RootLayout({
   return (
     <html
       lang="id"
+      suppressHydrationWarning
       className={`${fontSans.variable} h-full scroll-smooth antialiased`}
       style={brandVars}
     >
-      <body className="flex min-h-full flex-col bg-white font-sans text-slate-900 selection:bg-primary/15 selection:text-primary">
-        <ProgressProvider>
-          <QueryProvider>
-            <SiteProvider config={config} settings={settings}>
-              {children}
-              <Toaster richColors position="top-right" />
-            </SiteProvider>
-          </QueryProvider>
-        </ProgressProvider>
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: buildThemeInitScript(THEME_STORAGE_KEY),
+          }}
+        />
+      </head>
+      <body className="flex min-h-full flex-col bg-background font-sans text-foreground selection:bg-primary/15 selection:text-primary">
+        <AppProviders config={config} settings={settings}>
+          {children}
+          <Toaster richColors position="top-right" />
+        </AppProviders>
       </body>
     </html>
   );

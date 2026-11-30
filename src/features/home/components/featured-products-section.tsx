@@ -28,10 +28,10 @@ export function FeaturedProductsSection({
   return (
     <section
       id="featured"
-      className="border-b border-slate-200/80 bg-[#F7F9F7] pt-10 pb-16 md:pt-14 md:pb-24"
+      className="border-b border-slate-200/80 dark:border-slate-800 bg-surface-subtle pt-10 pb-16 md:pt-14 md:pb-24"
     >
       <Container>
-        <div className="flex flex-col justify-between gap-6 border-b border-slate-200/80 pb-8 md:flex-row md:items-end">
+        <div className="flex flex-col justify-between gap-6 border-b border-slate-200/80 dark:border-slate-800 pb-8 md:flex-row md:items-end">
           <div className="max-w-2xl">
             <div className="mb-3 inline-flex items-center gap-2.5">
               <span className="h-0.5 w-6 rounded-full bg-primary" />
@@ -39,11 +39,11 @@ export function FeaturedProductsSection({
                 {badge}
               </span>
             </div>
-            <h2 className="text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl lg:text-4xl">
+            <h2 className="text-2xl font-extrabold tracking-tight text-slate-900 dark:text-slate-100 sm:text-3xl lg:text-4xl">
               {title}
             </h2>
             {body ? (
-              <p className="mt-3 text-sm leading-relaxed text-slate-600 sm:text-base">
+              <p className="mt-3 text-sm leading-relaxed text-slate-600 dark:text-slate-400 sm:text-base">
                 {body}
               </p>
             ) : null}
@@ -53,7 +53,7 @@ export function FeaturedProductsSection({
             variant="outline"
             size="lg"
             nativeButton={false}
-            className="h-11 shrink-0 gap-2 self-start rounded-xl border-slate-300 bg-white px-5 text-xs font-bold text-slate-800 hover:border-primary/40 hover:bg-primary/5 hover:text-primary md:self-auto"
+            className="h-11 shrink-0 gap-2 self-start rounded-xl border-slate-300 dark:border-slate-700 bg-white dark:bg-card px-5 text-xs font-bold text-slate-800 dark:text-slate-200 hover:border-primary/40 hover:bg-primary/5 hover:text-primary md:self-auto"
             render={<Link href="/produk" />}
           >
             <span>{ctaLabel}</span>

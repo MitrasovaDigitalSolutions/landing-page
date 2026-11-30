@@ -21,7 +21,7 @@ export function InquirySection({
   siteUrl,
 }: InquirySectionProps): React.JSX.Element {
   return (
-    <section id="contact" className="bg-white py-16 md:py-24">
+    <section id="contact" className="bg-white dark:bg-card py-16 md:py-24">
       <Container>
         <SectionHeading
           badge="Konsultasi & Pengajuan"

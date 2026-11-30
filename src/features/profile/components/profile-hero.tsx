@@ -33,7 +33,7 @@ export function ProfileHero({
   const imageCaption = section?.payload?.image_caption;
 
   return (
-    <section className="border-b border-slate-200/80 bg-gradient-to-b from-[#F4F8F5] to-white py-8 md:py-12">
+    <section className="border-b border-slate-200/80 dark:border-slate-800 bg-gradient-to-b from-surface-hero to-white dark:to-background py-8 md:py-12">
       <Container className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
         <motion.div
           initial={{ opacity: 0, y: 16 }}
@@ -48,11 +48,11 @@ export function ProfileHero({
             </span>
           </div>
 
-          <h1 className="text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl lg:text-[42px] lg:leading-[1.15]">
+          <h1 className="text-3xl font-extrabold tracking-tight text-slate-900 dark:text-slate-100 sm:text-4xl lg:text-[42px] lg:leading-[1.15]">
             {title}
           </h1>
 
-          <p className="mt-4 text-base leading-relaxed text-slate-600">
+          <p className="mt-4 text-base leading-relaxed text-slate-600 dark:text-slate-400">
             {description}
           </p>
 
@@ -68,7 +68,7 @@ export function ProfileHero({
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.45, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
-          className="relative overflow-hidden rounded-2xl border border-slate-200/80 bg-slate-100 shadow-md lg:col-span-6"
+          className="relative overflow-hidden rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-slate-100 dark:bg-slate-800/80 shadow-md lg:col-span-6"
         >
           <div className="relative aspect-16/10 w-full">
             <SmartImage
@@ -82,11 +82,11 @@ export function ProfileHero({
           </div>
 
           {imageLabel || imageCaption ? (
-            <figcaption className="flex items-start gap-2.5 border-t border-slate-200/80 bg-white px-5 py-3.5 text-xs text-slate-600">
+            <figcaption className="flex items-start gap-2.5 border-t border-slate-200/80 dark:border-slate-800 bg-white dark:bg-card px-5 py-3.5 text-xs text-slate-600 dark:text-slate-400">
               <MapPin className="mt-0.5 size-4 shrink-0 text-primary" />
               <div>
                 {imageLabel ? (
-                  <p className="font-bold text-slate-900">{imageLabel}</p>
+                  <p className="font-bold text-slate-900 dark:text-slate-100">{imageLabel}</p>
                 ) : null}
                 {imageCaption ? <p className="mt-0.5">{imageCaption}</p> : null}
               </div>

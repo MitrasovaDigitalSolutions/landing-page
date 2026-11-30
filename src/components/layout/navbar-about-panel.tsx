@@ -45,7 +45,7 @@ export function NavbarAboutPanel({
   return (
     <div
       className={cn(
-        "gap-1 p-2.5",
+        "max-w-[calc(100vw-2rem)] gap-1 p-2.5",
         isTwoCol ? "grid w-[520px] grid-cols-2" : "flex w-[340px] flex-col"
       )}
     >
@@ -64,18 +64,18 @@ export function NavbarAboutPanel({
               <Link href={item.href} />
             )
           }
-          className="group flex items-start gap-3 rounded-xl p-2.5 hover:bg-slate-100/90"
+          className="group flex items-start gap-3 rounded-xl p-2.5 hover:bg-slate-100/90 dark:hover:bg-slate-800"
         >
           <span className="mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-lg border border-primary/15 bg-primary/8 text-primary">
             {renderPanelIcon(item)}
           </span>
           <span className="min-w-0 flex-1">
-            <span className="flex items-center justify-between text-xs font-bold text-slate-900 group-hover:text-primary">
+            <span className="flex items-center justify-between text-xs font-bold text-slate-900 dark:text-slate-100 group-hover:text-primary">
               <span>{item.label}</span>
               <ArrowUpRight className="size-3.5 text-slate-400 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-primary" />
             </span>
             {item.description ? (
-              <span className="mt-0.5 line-clamp-2 block text-[11px] leading-snug text-slate-500">
+              <span className="mt-0.5 line-clamp-2 block text-[11px] leading-snug text-slate-500 dark:text-slate-400">
                 {item.description}
               </span>
             ) : null}

@@ -40,11 +40,11 @@ export function SectionHeading({
             </span>
           </div>
         ) : null}
-        <h2 className="text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl lg:text-4xl">
+        <h2 className="text-2xl font-extrabold tracking-tight text-slate-900 dark:text-slate-100 sm:text-3xl lg:text-4xl">
           {title}
         </h2>
         {subtitle ? (
-          <p className="mt-2 text-sm leading-relaxed text-slate-600 sm:text-base">
+          <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-400 sm:text-base">
             {subtitle}
           </p>
         ) : null}

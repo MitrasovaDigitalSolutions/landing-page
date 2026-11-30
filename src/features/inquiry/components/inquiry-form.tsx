@@ -50,7 +50,7 @@ export function InquiryForm({
 
   if (orientation === "horizontal") {
     return (
-      <Card className="overflow-hidden rounded-2xl border border-slate-200 bg-white p-0 shadow-xs">
+      <Card className="overflow-hidden rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-card p-0 shadow-xs">
         <div className="grid grid-cols-1 lg:grid-cols-12">
           <InquiryFormInfoPanel
             title={title}
@@ -82,19 +82,19 @@ export function InquiryForm({
     <Card
       className={
         compact
-          ? "rounded-2xl border border-slate-200 bg-white p-5 shadow-xs sm:p-6"
-          : "rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-7"
+          ? "rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-card p-5 shadow-xs sm:p-6"
+          : "rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-card p-6 shadow-sm sm:p-7"
       }
     >
       <div
         className={
           compact
-            ? "mb-4 border-b border-slate-100 pb-3"
-            : "mb-5 border-b border-slate-100 pb-4"
+            ? "mb-4 border-b border-slate-100 dark:border-slate-800/80 pb-3"
+            : "mb-5 border-b border-slate-100 dark:border-slate-800/80 pb-4"
         }
       >
-        <h3 className="text-lg font-bold text-slate-900">{title}</h3>
-        <p className="mt-1 text-xs text-slate-500">{description}</p>
+        <h3 className="text-lg font-bold text-slate-900 dark:text-slate-100">{title}</h3>
+        <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">{description}</p>
       </div>
 
       <FormProvider {...methods}>

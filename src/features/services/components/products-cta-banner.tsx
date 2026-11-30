@@ -28,9 +28,9 @@ export function ProductsCtaBanner({
   const isExternal = targetUrl.startsWith("http");
 
   return (
-    <section className="bg-white py-8 md:py-10">
+    <section className="bg-white dark:bg-card py-8 md:py-10">
       <Container>
-        <div className="flex flex-col justify-between gap-6 rounded-2xl bg-primary px-6 py-7 text-white shadow-md sm:px-10 sm:py-9 lg:flex-row lg:items-center">
+        <div className="flex flex-col justify-between gap-6 rounded-2xl bg-primary-solid px-6 py-7 text-white shadow-md sm:px-10 sm:py-9 lg:flex-row lg:items-center">
           <div className="max-w-2xl">
             <h2 className="text-2xl font-extrabold tracking-tight text-white sm:text-3xl">
               {title}
@@ -44,7 +44,7 @@ export function ProductsCtaBanner({
             size="lg"
             variant="secondary"
             nativeButton={false}
-            className="h-12 shrink-0 gap-2 self-start rounded-xl bg-white px-6 text-sm font-bold text-primary shadow-sm hover:bg-slate-100 lg:self-auto"
+            className="h-12 shrink-0 gap-2 self-start rounded-xl bg-white dark:bg-card px-6 text-sm font-bold text-primary shadow-sm hover:bg-slate-100 dark:hover:bg-slate-800 lg:self-auto"
             render={
               isExternal ? (
                 <a href={targetUrl} target="_blank" rel="noopener noreferrer" />

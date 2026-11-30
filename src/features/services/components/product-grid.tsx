@@ -44,7 +44,7 @@ export function ProductGrid({
           ))}
         </div>
       ) : (
-        <div className="rounded-2xl border border-slate-200 bg-white p-8 text-center text-sm text-slate-500">
+        <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-card p-8 text-center text-sm text-slate-500 dark:text-slate-400">
           Belum ada produk pada kategori ini.
         </div>
       )}

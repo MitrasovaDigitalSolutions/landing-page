@@ -21,7 +21,7 @@ export function DynamicSectionValues({
   return (
     <section
       id="konten"
-      className="border-b border-slate-200/80 bg-white py-9 md:py-12"
+      className="border-b border-slate-200/80 dark:border-slate-800 bg-white dark:bg-card py-9 md:py-12"
     >
       <Container>
         <SectionHeading
@@ -39,19 +39,19 @@ export function DynamicSectionValues({
               return (
                 <article
                   key={`${item.title}-${idx}`}
-                  className="flex flex-col rounded-2xl border border-slate-200/90 bg-white p-5 shadow-xs transition-[border-color,box-shadow] duration-200 hover:border-primary/45 hover:shadow-md hover:shadow-primary/[0.08]"
+                  className="flex flex-col rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-card p-5 shadow-xs transition-[border-color,box-shadow] duration-200 hover:border-primary/45 hover:shadow-md hover:shadow-primary/[0.08]"
                 >
                   <div className="flex items-center gap-2.5">
                     <span className="flex size-7 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-xs font-extrabold text-primary tabular-nums">
                       {String(idx + 1).padStart(2, "0")}
                     </span>
-                    <h3 className="text-base font-extrabold tracking-tight text-slate-900">
+                    <h3 className="text-base font-extrabold tracking-tight text-slate-900 dark:text-slate-100">
                       {item.title}
                     </h3>
                   </div>
 
                   {points.length === 1 ? (
-                    <p className="mt-3 text-sm leading-relaxed text-slate-600">
+                    <p className="mt-3 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
                       {points[0]}
                     </p>
                   ) : null}
@@ -62,8 +62,8 @@ export function DynamicSectionValues({
                           key={pt}
                           className={
                             ptIdx === 0
-                              ? "mt-3 flex items-start gap-2 border-t border-slate-100 pt-3 text-xs leading-relaxed text-slate-600 sm:text-sm"
-                              : "mt-2 flex items-start gap-2 text-xs leading-relaxed text-slate-600 sm:text-sm"
+                              ? "mt-3 flex items-start gap-2 border-t border-slate-100 dark:border-slate-800/80 pt-3 text-xs leading-relaxed text-slate-600 dark:text-slate-400 sm:text-sm"
+                              : "mt-2 flex items-start gap-2 text-xs leading-relaxed text-slate-600 dark:text-slate-400 sm:text-sm"
                           }
                         >
                           <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-primary" />

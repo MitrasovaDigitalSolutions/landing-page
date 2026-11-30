@@ -23,12 +23,12 @@ export function ServiceDetailStage({
   onNext,
 }: ServiceDetailStageProps): React.JSX.Element {
   return (
-    <div className="relative bg-slate-50/50 p-3 sm:p-4">
+    <div className="relative bg-slate-50/50 dark:bg-slate-900/70 p-3 sm:p-4">
       <button
         type="button"
         onClick={onZoom}
         aria-label={`Perbesar gambar ${serviceName}`}
-        className="group relative block aspect-4/3 w-full cursor-zoom-in overflow-hidden rounded-2xl bg-white ring-1 ring-slate-200/70 outline-none focus-visible:ring-2 focus-visible:ring-primary"
+        className="group relative block aspect-4/3 w-full cursor-zoom-in overflow-hidden rounded-2xl bg-white dark:bg-card ring-1 ring-slate-200/70 outline-none focus-visible:ring-2 focus-visible:ring-primary"
       >
         <SmartImage
           src={imageUrl}
@@ -49,7 +49,7 @@ export function ServiceDetailStage({
             type="button"
             aria-label="Foto sebelumnya"
             onClick={onPrev}
-            className="absolute top-1/2 left-5 flex size-9 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-slate-200/90 bg-white/90 text-slate-700 shadow-sm transition-colors hover:bg-white hover:text-primary"
+            className="absolute top-1/2 left-5 flex size-9 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-slate-200/90 dark:border-slate-800 bg-white/90 dark:bg-card/90 text-slate-700 dark:text-slate-300 shadow-sm transition-colors hover:bg-white dark:hover:bg-slate-800 hover:text-primary"
           >
             <ChevronLeft className="size-4" />
           </button>
@@ -57,7 +57,7 @@ export function ServiceDetailStage({
             type="button"
             aria-label="Foto berikutnya"
             onClick={onNext}
-            className="absolute top-1/2 right-5 flex size-9 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-slate-200/90 bg-white/90 text-slate-700 shadow-sm transition-colors hover:bg-white hover:text-primary"
+            className="absolute top-1/2 right-5 flex size-9 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-slate-200/90 dark:border-slate-800 bg-white/90 dark:bg-card/90 text-slate-700 dark:text-slate-300 shadow-sm transition-colors hover:bg-white dark:hover:bg-slate-800 hover:text-primary"
           >
             <ChevronRight className="size-4" />
           </button>

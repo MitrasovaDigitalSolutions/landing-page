@@ -62,12 +62,12 @@ export function NavbarMegaMenu({
   const hasProducts = serviceTypes.length > 0 || services.length > 0;
 
   const linkSurfaceClass = isOverHero
-    ? "bg-transparent text-white/90 hover:bg-white/15 hover:text-white focus:bg-white/15 focus:text-white data-active:bg-white/20 data-active:text-white data-active:hover:bg-white/25 data-active:focus:bg-white/20"
-    : "bg-transparent text-slate-700 hover:bg-slate-100/90 hover:text-primary focus:bg-slate-100/90 focus:text-primary data-active:bg-primary/10 data-active:text-primary data-active:hover:bg-primary/12 data-active:focus:bg-primary/10";
+    ? "bg-transparent text-white/90 hover:bg-white/15 dark:hover:bg-slate-800 hover:text-white focus:bg-white/15 focus:text-white data-active:bg-white/20 data-active:text-white data-active:hover:bg-white/25 data-active:focus:bg-white/20"
+    : "bg-transparent text-slate-700 dark:text-slate-300 hover:bg-slate-100/90 dark:hover:bg-slate-800 hover:text-primary focus:bg-slate-100/90 focus:text-primary data-active:bg-primary/10 data-active:text-primary data-active:hover:bg-primary/12 data-active:focus:bg-primary/10";
 
   const triggerSurfaceClass = isOverHero
-    ? "bg-transparent text-white/90 hover:bg-white/15 hover:text-white focus:bg-white/15 focus:text-white data-popup-open:bg-white/15 data-popup-open:text-white data-popup-open:hover:bg-white/20 data-open:bg-white/15 data-open:text-white data-open:hover:bg-white/20 data-open:focus:bg-white/15"
-    : "bg-transparent text-slate-700 hover:bg-slate-100/90 hover:text-primary focus:bg-slate-100/90 focus:text-primary data-popup-open:bg-primary/10 data-popup-open:text-primary data-popup-open:hover:bg-primary/12 data-open:bg-primary/10 data-open:text-primary data-open:hover:bg-primary/12 data-open:focus:bg-primary/10";
+    ? "bg-transparent text-white/90 hover:bg-white/15 dark:hover:bg-slate-800 hover:text-white focus:bg-white/15 focus:text-white data-popup-open:bg-white/15 data-popup-open:text-white data-popup-open:hover:bg-white/20 data-open:bg-white/15 data-open:text-white data-open:hover:bg-white/20 data-open:focus:bg-white/15"
+    : "bg-transparent text-slate-700 dark:text-slate-300 hover:bg-slate-100/90 dark:hover:bg-slate-800 hover:text-primary focus:bg-slate-100/90 focus:text-primary data-popup-open:bg-primary/10 data-popup-open:text-primary data-popup-open:hover:bg-primary/12 data-open:bg-primary/10 data-open:text-primary data-open:hover:bg-primary/12 data-open:focus:bg-primary/10";
 
   return (
     <NavigationMenu align="center" className="hidden lg:flex">

@@ -29,9 +29,9 @@ export function InstagramSection({
       : `Ikuti pembaruan terbaru langsung di Instagram resmi @${handle}.`);
 
   return (
-    <section className="border-b border-slate-200/80 bg-[#F7F9F7] py-9 md:py-12">
+    <section className="border-b border-slate-200/80 dark:border-slate-800 bg-surface-subtle py-9 md:py-12">
       <Container>
-        <div className="mb-6 flex flex-col justify-between gap-4 border-b border-slate-200/80 pb-5 md:flex-row md:items-end">
+        <div className="mb-6 flex flex-col justify-between gap-4 border-b border-slate-200/80 dark:border-slate-800 pb-5 md:flex-row md:items-end">
           <div className="max-w-2xl">
             <div className="mb-2 flex flex-wrap items-center gap-2.5">
               <span className="h-0.5 w-6 rounded-full bg-primary" />
@@ -40,10 +40,10 @@ export function InstagramSection({
               </span>
             </div>
 
-            <h2 className="text-xl font-extrabold tracking-tight text-slate-900 sm:text-2xl lg:text-3xl">
+            <h2 className="text-xl font-extrabold tracking-tight text-slate-900 dark:text-slate-100 sm:text-2xl lg:text-3xl">
               {title}
             </h2>
-            <p className="mt-1.5 text-sm leading-relaxed text-slate-600">
+            <p className="mt-1.5 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
               {body}
             </p>
           </div>
@@ -52,7 +52,7 @@ export function InstagramSection({
             variant="outline"
             size="default"
             nativeButton={false}
-            className="h-10 shrink-0 gap-2 self-start rounded-xl border-slate-300 bg-white px-4 text-xs font-bold text-slate-800 hover:border-primary/40 hover:text-primary md:self-auto"
+            className="h-10 shrink-0 gap-2 self-start rounded-xl border-slate-300 dark:border-slate-700 bg-white dark:bg-card px-4 text-xs font-bold text-slate-800 dark:text-slate-200 hover:border-primary/40 hover:text-primary md:self-auto"
             render={
               <a href={profileUrl} target="_blank" rel="noopener noreferrer" />
             }

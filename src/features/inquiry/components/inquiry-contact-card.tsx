@@ -29,7 +29,7 @@ export function InquiryContactCard({
   ].filter((item) => Boolean(item.value));
 
   return (
-    <div className="relative overflow-hidden rounded-2xl bg-primary p-7 text-white shadow-xl sm:p-8">
+    <div className="relative overflow-hidden rounded-2xl bg-primary-solid p-7 text-white shadow-xl sm:p-8">
       <div className="pointer-events-none absolute -top-20 -right-20 size-64 rounded-full bg-white/10 blur-3xl" />
 
       <span className="text-xs font-bold tracking-wider text-white/80 uppercase">

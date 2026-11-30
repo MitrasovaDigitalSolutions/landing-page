@@ -36,12 +36,12 @@ export function PageLoader({
       role="status"
       aria-live="polite"
       className={cn(
-        "flex w-full items-center justify-center bg-white px-4 py-16",
+        "flex w-full items-center justify-center bg-white dark:bg-card px-4 py-16",
         fullScreen ? "min-h-screen" : "min-h-[60vh]"
       )}
     >
       <div className="flex w-full max-w-xs flex-col items-center gap-4 text-center">
-        <div className="relative flex size-14 items-center justify-center overflow-hidden rounded-2xl border border-slate-200/80 bg-white p-1.5 shadow-sm">
+        <div className="relative flex size-14 items-center justify-center overflow-hidden rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-card p-1.5 shadow-sm">
           {hasLogo ? (
             <SmartImage
               src={logoUrl}
@@ -50,27 +50,27 @@ export function PageLoader({
               fill
               sizes="56px"
               className="object-contain p-1"
-              fallbackClassName="bg-primary text-sm font-extrabold text-white"
+              fallbackClassName="bg-primary-solid text-sm font-extrabold text-white"
               fallback={<span>{initials}</span>}
             />
           ) : (
-            <span className="flex size-full items-center justify-center rounded-xl bg-primary text-sm font-extrabold text-white">
+            <span className="flex size-full items-center justify-center rounded-xl bg-primary-solid text-sm font-extrabold text-white">
               {initials}
             </span>
           )}
         </div>
 
         <div className="space-y-1">
-          <p className="text-sm font-bold tracking-tight text-slate-900">
+          <p className="text-sm font-bold tracking-tight text-slate-900 dark:text-slate-100">
             {siteTitle}
           </p>
-          <div className="inline-flex items-center gap-2 text-xs font-medium text-slate-500">
+          <div className="inline-flex items-center gap-2 text-xs font-medium text-slate-500 dark:text-slate-400">
             <Spinner className="size-3.5 text-primary" />
             <span>{message}</span>
           </div>
         </div>
 
-        <div className="h-1 w-40 overflow-hidden rounded-full bg-slate-100">
+        <div className="h-1 w-40 overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800/80">
           <motion.div
             className="h-full w-1/2 rounded-full bg-primary"
             initial={{ x: "-100%" }}

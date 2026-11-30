@@ -29,11 +29,11 @@ export function HeroSlide({
 }: HeroSlideProps): React.JSX.Element {
   const TitleTag = isFirst ? "h1" : "h2";
   const heightClass = compact
-    ? "min-h-[320px] md:min-h-[360px]"
-    : "min-h-[520px] md:min-h-[580px]";
+    ? "min-h-[280px] sm:min-h-[320px] md:min-h-[360px]"
+    : "min-h-[460px] sm:min-h-[520px] md:min-h-[580px]";
   const spacingClass = compact
     ? "pt-10 pb-16 md:pt-12 md:pb-18"
-    : "pt-24 pb-20 md:pt-28 md:pb-24";
+    : "pt-22 pb-22 md:pt-28 md:pb-24";
 
   return (
     <div
@@ -93,21 +93,21 @@ export function HeroSlide({
             </div>
           ) : null}
 
-          <TitleTag className="text-3xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-[52px] lg:leading-[1.12]">
+          <TitleTag className="text-2xl font-extrabold tracking-tight text-white sm:text-4xl md:text-5xl lg:text-[52px] lg:leading-[1.12]">
             {slide.title}
           </TitleTag>
 
           {slide.description ? (
-            <p className="mt-5 max-w-xl text-base leading-relaxed text-slate-200 sm:text-lg">
+            <p className="mt-4 max-w-xl text-sm leading-relaxed text-slate-200 sm:mt-5 sm:text-base md:text-lg">
               {slide.description}
             </p>
           ) : null}
 
-          <div className="mt-8 flex flex-wrap items-center gap-3">
+          <div className="mt-7 flex flex-col gap-3 sm:mt-8 sm:flex-row sm:flex-wrap sm:items-center">
             <Button
               size="lg"
               nativeButton={false}
-              className="h-12 gap-2 rounded-xl bg-primary px-6 text-sm font-bold text-white shadow-md hover:bg-primary/90"
+              className="h-12 w-full gap-2 rounded-xl bg-primary-solid px-6 text-sm font-bold text-white shadow-md hover:bg-primary-solid/90 sm:w-auto"
               render={<a href={primaryCta.url} />}
             >
               <span>{primaryCta.text}</span>
@@ -118,7 +118,7 @@ export function HeroSlide({
               variant="outline"
               size="lg"
               nativeButton={false}
-              className="h-12 rounded-xl border-white/30 bg-white/10 px-6 text-sm font-semibold text-white backdrop-blur-xs hover:bg-white/20 hover:text-white"
+              className="h-12 w-full rounded-xl border-white/30 bg-white/10 px-6 text-sm font-semibold text-white backdrop-blur-xs hover:bg-white/20 dark:hover:bg-slate-800 hover:text-white sm:w-auto"
               render={<a href={secondaryCta.url} />}
             >
               {secondaryCta.text}

@@ -92,7 +92,7 @@ export function InquiryFormFields({
       />
 
       {lastWhatsappUrl ? (
-        <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-emerald-200 bg-emerald-50/80 px-3.5 py-2.5 text-xs text-emerald-800">
+        <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-emerald-200 dark:border-emerald-800/60 bg-emerald-50/80 dark:bg-emerald-950/40 px-3.5 py-2.5 text-xs text-emerald-800 dark:text-emerald-200">
           <p className="font-medium">
             Pesan tersimpan. Jika WhatsApp belum terbuka otomatis, lanjutkan lewat tombol di samping.
           </p>

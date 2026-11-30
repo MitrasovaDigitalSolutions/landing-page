@@ -40,24 +40,24 @@ export function ServiceDetailHeroContent({
         </span>
 
         {service.is_featured ? (
-          <span className="rounded-full border border-amber-200 bg-amber-50 px-2.5 py-0.5 text-[10px] font-bold tracking-wide text-amber-700 uppercase">
+          <span className="rounded-full border border-amber-200 dark:border-amber-800/60 bg-amber-50 dark:bg-amber-950/40 px-2.5 py-0.5 text-[10px] font-bold tracking-wide text-amber-700 dark:text-amber-300 uppercase">
             Unggulan
           </span>
         ) : null}
       </div>
 
-      <h1 className="mt-3.5 text-2xl font-extrabold leading-[1.15] tracking-tight text-slate-900 sm:text-3xl lg:text-4xl">
+      <h1 className="mt-3.5 text-2xl font-extrabold leading-[1.15] tracking-tight text-slate-900 dark:text-slate-100 sm:text-3xl lg:text-4xl">
         {service.name}
       </h1>
 
       {service.short_desc ? (
-        <p className="mt-3.5 text-sm leading-relaxed text-slate-600 sm:text-base">
+        <p className="mt-3.5 text-sm leading-relaxed text-slate-600 dark:text-slate-400 sm:text-base">
           {service.short_desc}
         </p>
       ) : null}
 
       {formattedPrice ? (
-        <div className="mt-5 inline-flex flex-col rounded-2xl border border-primary/20 bg-white px-4 py-3 shadow-xs">
+        <div className="mt-5 inline-flex flex-col rounded-2xl border border-primary/20 bg-white dark:bg-card px-4 py-3 shadow-xs">
           {showStartFrom ? (
             <span className="text-[10px] font-semibold tracking-wider text-slate-400 uppercase">
               Mulai dari
@@ -68,7 +68,7 @@ export function ServiceDetailHeroContent({
               {formattedPrice}
             </span>
             {service.price_note ? (
-              <span className="text-sm font-medium text-slate-500">
+              <span className="text-sm font-medium text-slate-500 dark:text-slate-400">
                 {service.price_note}
               </span>
             ) : null}
@@ -81,7 +81,7 @@ export function ServiceDetailHeroContent({
           {highlights.map((item) => (
             <li
               key={item}
-              className="inline-flex items-center gap-1.5 rounded-full border border-slate-200/90 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 shadow-2xs"
+              className="inline-flex items-center gap-1.5 rounded-full border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-card px-3 py-1.5 text-xs font-medium text-slate-700 dark:text-slate-300 shadow-2xs"
             >
               <Check className="size-3.5 shrink-0 text-primary" />
               <span>{item}</span>
@@ -109,7 +109,7 @@ export function ServiceDetailHeroContent({
           variant="outline"
           size="lg"
           nativeButton={false}
-          className="h-11 gap-2 rounded-xl border-slate-300 bg-white px-5 text-xs font-bold text-slate-800 hover:border-primary/40 hover:text-primary"
+          className="h-11 gap-2 rounded-xl border-slate-300 dark:border-slate-700 bg-white dark:bg-card px-5 text-xs font-bold text-slate-800 dark:text-slate-200 hover:border-primary/40 hover:text-primary"
           render={<a href="#konsultasi" />}
         >
           <span>Ajukan & Konsultasi</span>

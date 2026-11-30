@@ -42,7 +42,7 @@ export function HistorySection({
   const hasAsideContent = milestones.length > 0 || Boolean(imageSrc);
 
   return (
-    <section className="border-b border-slate-200/80 bg-white py-9 md:py-12">
+    <section className="border-b border-slate-200/80 dark:border-slate-800 bg-white dark:bg-card py-9 md:py-12">
       <Container className="grid grid-cols-1 gap-8 lg:grid-cols-12">
         <motion.div
           initial={{ opacity: 0, y: 16 }}
@@ -58,7 +58,7 @@ export function HistorySection({
             </span>
           </div>
 
-          <h2 className="text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
+          <h2 className="text-2xl font-extrabold tracking-tight text-slate-900 dark:text-slate-100 sm:text-3xl">
             {section.title ?? "Sejarah Kami"}
           </h2>
 
@@ -69,7 +69,7 @@ export function HistorySection({
                   <span className="inline-block rounded-md bg-primary/10 px-2 py-0.5 text-[11px] font-bold text-primary tabular-nums">
                     {item.year}
                   </span>
-                  <p className="text-xs leading-relaxed text-slate-600">
+                  <p className="text-xs leading-relaxed text-slate-600 dark:text-slate-400">
                     {item.label}
                   </p>
                 </li>
@@ -78,7 +78,7 @@ export function HistorySection({
           ) : null}
 
           {imageSrc ? (
-            <div className="relative mt-6 aspect-16/10 overflow-hidden rounded-2xl border border-slate-200/80 bg-slate-100 shadow-xs">
+            <div className="relative mt-6 aspect-16/10 overflow-hidden rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-slate-100 dark:bg-slate-800/80 shadow-xs">
               <SmartImage
                 src={imageSrc}
                 alt={section.title ?? "Sejarah"}
@@ -100,7 +100,7 @@ export function HistorySection({
           {paragraphs.map((paragraph, index) => (
             <p
               key={`history-${index}`}
-              className="text-base leading-relaxed text-slate-600"
+              className="text-base leading-relaxed text-slate-600 dark:text-slate-400"
             >
               {paragraph}
             </p>

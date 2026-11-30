@@ -116,11 +116,11 @@ export default async function PortfolioDetailPage({
   return (
     <div>
       <JsonLd data={breadcrumbJsonLd} />
-      <section className="relative overflow-hidden border-b border-slate-200/80 bg-gradient-to-br from-primary/8 via-sky-50/50 to-white py-14 md:py-20">
+      <section className="relative overflow-hidden border-b border-slate-200/80 dark:border-slate-800 bg-gradient-to-br from-primary/8 via-sky-50/50 to-white dark:to-background py-14 md:py-20">
         <Container>
           <Link
             href="/#portfolios"
-            className="inline-flex items-center gap-2 text-xs font-semibold text-slate-600 transition-colors hover:text-primary"
+            className="inline-flex items-center gap-2 text-xs font-semibold text-slate-600 dark:text-slate-400 transition-colors hover:text-primary"
           >
             <ArrowLeft className="size-3.5" />
             <span>Kembali ke Daftar Portofolio</span>
@@ -133,11 +133,11 @@ export default async function PortfolioDetailPage({
               </span>
             ) : null}
 
-            <h1 className="mt-4 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-5xl">
+            <h1 className="mt-4 text-3xl font-extrabold tracking-tight text-slate-900 dark:text-slate-100 sm:text-5xl">
               {portfolio.title}
             </h1>
 
-            <div className="mt-5 flex flex-wrap items-center gap-6 text-xs font-semibold text-slate-600">
+            <div className="mt-5 flex flex-wrap items-center gap-6 text-xs font-semibold text-slate-600 dark:text-slate-400">
               {portfolio.client_name ? (
                 <span className="inline-flex items-center gap-2">
                   <Briefcase className="size-4 text-primary" />
@@ -155,17 +155,17 @@ export default async function PortfolioDetailPage({
         </Container>
       </section>
 
-      <section className="border-b border-slate-200/80 bg-white py-14 md:py-20">
+      <section className="border-b border-slate-200/80 dark:border-slate-800 bg-white dark:bg-card py-14 md:py-20">
         <Container>
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
-            <div className="relative aspect-16/10 w-full overflow-hidden rounded-2xl border-4 border-white bg-sky-50 shadow-xl shadow-primary/10 lg:col-span-7">
+            <div className="relative aspect-16/10 w-full overflow-hidden rounded-2xl border-4 border-white bg-sky-50 dark:bg-sky-950/40 shadow-xl shadow-primary/10 lg:col-span-7">
               <SmartImage
                 src={portfolio.thumbnail_url}
                 fallbackPath={portfolio.thumbnail_path}
                 alt={portfolio.title}
                 fill
                 className="object-cover"
-                fallbackClassName="bg-sky-50"
+                fallbackClassName="bg-sky-50 dark:bg-sky-950/40"
                 fallback={
                   <Image
                     src="/images/hero-corporate.jpg"
@@ -179,10 +179,10 @@ export default async function PortfolioDetailPage({
             </div>
 
             <div className="lg:col-span-5">
-              <h2 className="text-xl font-bold text-slate-900">
+              <h2 className="text-xl font-bold text-slate-900 dark:text-slate-100">
                 Ringkasan Studi Kasus & Implementasi
               </h2>
-              <p className="mt-4 whitespace-pre-line text-sm leading-relaxed text-slate-600 sm:text-base">
+              <p className="mt-4 whitespace-pre-line text-sm leading-relaxed text-slate-600 dark:text-slate-400 sm:text-base">
                 {portfolio.description ??
                   "Dokumentasi proyek dan kemitraan strategis unit bisnis Mitrasova."}
               </p>
@@ -190,15 +190,15 @@ export default async function PortfolioDetailPage({
           </div>
 
           {galleryUrls.length > 0 ? (
-            <div className="mt-14 border-t border-slate-200 pt-10">
-              <h3 className="text-lg font-bold text-slate-900">
+            <div className="mt-14 border-t border-slate-200 dark:border-slate-800 pt-10">
+              <h3 className="text-lg font-bold text-slate-900 dark:text-slate-100">
                 Galeri Dokumentasi Proyek
               </h3>
               <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
                 {galleryUrls.map((imgUrl, index) => (
                   <div
                     key={imgUrl}
-                    className="relative aspect-4/3 overflow-hidden rounded-2xl border border-slate-200 bg-slate-100"
+                    className="relative aspect-4/3 overflow-hidden rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-100 dark:bg-slate-800/80"
                   >
                     <SmartImage
                       src={imgUrl}

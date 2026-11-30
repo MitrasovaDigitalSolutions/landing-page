@@ -42,7 +42,7 @@ export function PartnerContactCards({
 
   if (!websiteUrl && !waUrl && !telHref) {
     return (
-      <div className="rounded-2xl border border-slate-200 bg-slate-50/70 p-6 text-center text-sm text-slate-600">
+      <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/70 p-6 text-center text-sm text-slate-600 dark:text-slate-400">
         {partner.name} merupakan mitra strategis terverifikasi bersama {siteName}.
       </div>
     );
@@ -51,7 +51,7 @@ export function PartnerContactCards({
   return (
     <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
       {websiteUrl ? (
-        <div className="flex flex-col justify-between rounded-2xl border border-slate-200/90 bg-slate-50/50 p-6">
+        <div className="flex flex-col justify-between rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-900/70 p-6">
           <div>
             <span className="inline-flex size-10 items-center justify-center rounded-xl bg-primary/10 text-primary">
               {isInstagram ? (
@@ -60,10 +60,10 @@ export function PartnerContactCards({
                 <Globe className="size-5" />
               )}
             </span>
-            <h2 className="mt-4 text-base font-bold text-slate-900">
+            <h2 className="mt-4 text-base font-bold text-slate-900 dark:text-slate-100">
               {isInstagram ? "Instagram Mitra" : "Website Resmi Mitra"}
             </h2>
-            <p className="mt-1 truncate text-xs font-medium text-slate-500">
+            <p className="mt-1 truncate text-xs font-medium text-slate-500 dark:text-slate-400">
               {formatPartnerWebsiteLabel(websiteUrl)}
             </p>
           </div>
@@ -72,7 +72,7 @@ export function PartnerContactCards({
             href={websiteUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-6 inline-flex h-10 w-full items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-4 text-xs font-bold text-slate-800 transition-colors hover:border-primary/40 hover:text-primary"
+            className="mt-6 inline-flex h-10 w-full items-center justify-center gap-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-card px-4 text-xs font-bold text-slate-800 dark:text-slate-200 transition-colors hover:border-primary/40 hover:text-primary"
           >
             <span>{isInstagram ? "Buka Instagram" : "Kunjungi Website"}</span>
             <ArrowUpRight className="size-4" />
@@ -81,18 +81,18 @@ export function PartnerContactCards({
       ) : null}
 
       {waUrl ? (
-        <div className="flex flex-col justify-between rounded-2xl border border-emerald-200/80 bg-emerald-50/40 p-6">
+        <div className="flex flex-col justify-between rounded-2xl border border-emerald-200/80 dark:border-emerald-800/60 bg-emerald-50/40 dark:bg-emerald-950/40 p-6">
           <div>
-            <span className="inline-flex size-10 items-center justify-center rounded-xl bg-emerald-600/10 text-emerald-700">
+            <span className="inline-flex size-10 items-center justify-center rounded-xl bg-emerald-600/10 text-emerald-700 dark:text-emerald-300">
               <MessageCircle className="size-5" />
             </span>
-            <h2 className="mt-4 text-base font-bold text-slate-900">
+            <h2 className="mt-4 text-base font-bold text-slate-900 dark:text-slate-100">
               WhatsApp Mitra
             </h2>
-            <p className="mt-1 text-xs font-semibold text-slate-700 tabular-nums">
+            <p className="mt-1 text-xs font-semibold text-slate-700 dark:text-slate-300 tabular-nums">
               {partner.phone}
             </p>
-            <p className="mt-3 rounded-xl border border-emerald-200/70 bg-white/90 p-3 text-[11px] leading-relaxed text-slate-600">
+            <p className="mt-3 rounded-xl border border-emerald-200/70 dark:border-emerald-800/60 bg-white/90 dark:bg-card/90 p-3 text-[11px] leading-relaxed text-slate-600 dark:text-slate-400">
               &ldquo;{waMessage}&rdquo;
             </p>
           </div>
@@ -110,7 +110,7 @@ export function PartnerContactCards({
             {telHref ? (
               <a
                 href={telHref}
-                className="inline-flex h-10 items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3.5 text-xs font-semibold text-slate-700 transition-colors hover:text-primary"
+                className="inline-flex h-10 items-center justify-center gap-1.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-card px-3.5 text-xs font-semibold text-slate-700 dark:text-slate-300 transition-colors hover:text-primary"
               >
                 <Phone className="size-3.5" />
                 <span>Telepon</span>
@@ -121,21 +121,21 @@ export function PartnerContactCards({
       ) : null}
 
       {!waUrl && telHref ? (
-        <div className="flex flex-col justify-between rounded-2xl border border-slate-200/90 bg-slate-50/50 p-6">
+        <div className="flex flex-col justify-between rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-900/70 p-6">
           <div>
             <span className="inline-flex size-10 items-center justify-center rounded-xl bg-primary/10 text-primary">
               <Phone className="size-5" />
             </span>
-            <h2 className="mt-4 text-base font-bold text-slate-900">
+            <h2 className="mt-4 text-base font-bold text-slate-900 dark:text-slate-100">
               Telepon Mitra
             </h2>
-            <p className="mt-1 text-sm font-semibold text-slate-700 tabular-nums">
+            <p className="mt-1 text-sm font-semibold text-slate-700 dark:text-slate-300 tabular-nums">
               {partner.phone}
             </p>
           </div>
           <a
             href={telHref}
-            className="mt-6 inline-flex h-10 w-full items-center justify-center gap-2 rounded-xl bg-primary px-4 text-xs font-bold text-white shadow-xs transition-opacity hover:opacity-90"
+            className="mt-6 inline-flex h-10 w-full items-center justify-center gap-2 rounded-xl bg-primary-solid px-4 text-xs font-bold text-white shadow-xs transition-opacity hover:opacity-90"
           >
             <Phone className="size-4" />
             <span>Hubungi Telepon</span>

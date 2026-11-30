@@ -101,8 +101,8 @@ export function HeroCarousel({
                     className={cn(
                       "h-1.5 cursor-pointer rounded-full transition-all duration-300",
                       idx === activeIndex
-                        ? "w-7 bg-white"
-                        : "w-2.5 bg-white/40 hover:bg-white/65"
+                        ? "w-7 bg-white dark:bg-card"
+                        : "w-2.5 bg-white/40 hover:bg-white/65 dark:hover:bg-slate-800"
                     )}
                   />
                 ))}
@@ -116,7 +116,7 @@ export function HeroCarousel({
                 onClick={() => {
                   emblaApi?.scrollPrev();
                 }}
-                className="inline-flex size-9 cursor-pointer items-center justify-center rounded-xl border border-white/20 bg-slate-950/35 text-white backdrop-blur-md transition-colors hover:bg-white/20"
+                className="inline-flex size-10 cursor-pointer items-center justify-center rounded-xl border border-white/20 bg-slate-950/35 text-white backdrop-blur-md transition-colors hover:bg-white/20 dark:hover:bg-slate-800 sm:size-9"
               >
                 <ChevronLeft className="size-4" />
               </button>
@@ -126,7 +126,7 @@ export function HeroCarousel({
                 onClick={() => {
                   emblaApi?.scrollNext();
                 }}
-                className="inline-flex size-9 cursor-pointer items-center justify-center rounded-xl border border-white/20 bg-slate-950/35 text-white backdrop-blur-md transition-colors hover:bg-white/20"
+                className="inline-flex size-10 cursor-pointer items-center justify-center rounded-xl border border-white/20 bg-slate-950/35 text-white backdrop-blur-md transition-colors hover:bg-white/20 dark:hover:bg-slate-800 sm:size-9"
               >
                 <ChevronRight className="size-4" />
               </button>

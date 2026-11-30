@@ -37,7 +37,7 @@ export function AboutStatsSection({
     .filter(Boolean);
 
   return (
-    <section id="about" className="border-b border-slate-200/70 bg-white py-12 md:py-20">
+    <section id="about" className="border-b border-slate-200/70 dark:border-slate-800 bg-white dark:bg-card py-12 md:py-20">
       <Container>
         <div
           className={
@@ -53,11 +53,11 @@ export function AboutStatsSection({
                 {badge}
               </span>
             </div>
-            <h2 className="text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl lg:text-4xl">
+            <h2 className="text-2xl font-extrabold tracking-tight text-slate-900 dark:text-slate-100 sm:text-3xl lg:text-4xl">
               {title}
             </h2>
             {paragraphs.length > 0 ? (
-              <div className="mt-4 space-y-3 text-sm leading-relaxed text-slate-600 sm:text-base">
+              <div className="mt-4 space-y-3 text-sm leading-relaxed text-slate-600 dark:text-slate-400 sm:text-base">
                 {paragraphs.map((text, idx) => (
                   <p key={`about-p-${idx}`}>{text}</p>
                 ))}
@@ -71,15 +71,15 @@ export function AboutStatsSection({
                   return (
                     <div
                       key={`${stat.label}-${idx}`}
-                      className="rounded-2xl border border-primary/15 bg-gradient-to-br from-primary/5 via-white to-sky-50/50 p-5 shadow-2xs"
+                      className="rounded-2xl border border-primary/15 bg-gradient-to-br from-primary/5 via-white dark:via-card to-sky-50/50 p-5 shadow-2xs"
                     >
                       <div className="flex size-9 items-center justify-center rounded-xl bg-primary/10 text-primary">
                         <Icon className="size-4" />
                       </div>
-                      <div className="mt-4 text-2xl font-extrabold tracking-tight text-slate-900">
+                      <div className="mt-4 text-2xl font-extrabold tracking-tight text-slate-900 dark:text-slate-100">
                         {stat.value}
                       </div>
-                      <div className="mt-1 text-xs font-semibold text-slate-600">
+                      <div className="mt-1 text-xs font-semibold text-slate-600 dark:text-slate-400">
                         {stat.label}
                       </div>
                     </div>
@@ -92,14 +92,14 @@ export function AboutStatsSection({
           {showVisualPanel ? (
             <div className="relative lg:col-span-6">
               <div className="pointer-events-none absolute -inset-4 -z-10 rounded-3xl bg-gradient-to-tr from-primary/15 via-sky-300/15 to-transparent blur-2xl" />
-              <div className="relative aspect-16/10 w-full overflow-hidden rounded-2xl border-4 border-white bg-sky-50 shadow-xl shadow-primary/10">
+              <div className="relative aspect-16/10 w-full overflow-hidden rounded-2xl border-4 border-white bg-sky-50 dark:bg-sky-950/40 shadow-xl shadow-primary/10">
                 {imageSrc ? (
                   <SmartImage
                     src={imageSrc}
                     alt={title}
                     fill
                     className="object-cover"
-                    fallbackClassName="bg-sky-50"
+                    fallbackClassName="bg-sky-50 dark:bg-sky-950/40"
                   />
                 ) : (
                   <Image
