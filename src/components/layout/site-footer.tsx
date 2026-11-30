@@ -1,3 +1,4 @@
+import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 import { Container } from "@/components/layout/container";
 import { FooterBrand } from "@/components/layout/footer-brand";
@@ -42,13 +43,25 @@ export function SiteFooter({
             </h4>
             <ul className="mt-4 space-y-2.5">
               {navItems.map((item) => (
-                <li key={item.href}>
-                  <Link
-                    href={item.href}
-                    className="text-sm font-medium text-slate-600 transition-colors hover:text-primary"
-                  >
-                    {item.label}
-                  </Link>
+                <li key={`${item.label}-${item.href}`}>
+                  {item.isExternal ? (
+                    <a
+                      href={item.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 text-sm font-medium text-slate-600 transition-colors hover:text-primary"
+                    >
+                      <span>{item.label}</span>
+                      <ArrowUpRight className="size-3.5 opacity-70" />
+                    </a>
+                  ) : (
+                    <Link
+                      href={item.href}
+                      className="text-sm font-medium text-slate-600 transition-colors hover:text-primary"
+                    >
+                      {item.label}
+                    </Link>
+                  )}
                 </li>
               ))}
             </ul>

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { env } from "@/config/env";
 import { isSlugAllowedByModules } from "@/config/navigation";
 import { resolveEffectiveModules, resolveSiteConfig } from "@/config/sites";
@@ -8,6 +8,7 @@ import { getPageBySlug } from "@/features/home/services/home.queries";
 import { getServices } from "@/features/services/services/services.queries";
 import { buildPageMetadata, resolveSiteUrl } from "@/lib/seo";
 import { getSiteSettings } from "@/services/api/settings.service";
+import { resolvePageRedirectUrl } from "@/utils/page-redirect";
 
 export const instant = false;
 
@@ -25,6 +26,13 @@ export async function generateMetadata({
     getPageBySlug(slug, siteKey).catch(() => null),
     getSiteSettings(siteKey),
   ]);
+
+  if (resolvePageRedirectUrl(page)) {
+    return {
+      title: page?.title ?? "Redirect",
+      robots: { index: false, follow: false },
+    };
+  }
 
   return buildPageMetadata({
     title: page?.meta_title ?? page?.title ?? "Halaman",
@@ -59,6 +67,11 @@ export default async function DynamicPublicPage({
     page.is_active === false
   ) {
     notFound();
+  }
+
+  const redirectUrl = resolvePageRedirectUrl(page);
+  if (redirectUrl) {
+    redirect(redirectUrl);
   }
 
   const hasFeatured = Boolean(

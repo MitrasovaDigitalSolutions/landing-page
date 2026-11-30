@@ -1,36 +1,24 @@
 import type { PageDetail } from "@/types/api.types";
 import type { EffectiveModuleFlags } from "@/types/site.types";
+import {
+  extractRedirectHostLabel,
+  resolvePageRedirectUrl,
+} from "@/utils/page-redirect";
 
 export interface NavItem {
   label: string;
   href: string;
   description?: string;
   children?: NavItem[];
+  isExternal?: boolean;
 }
 
 const ABOUT_GROUP_SLUGS = new Set(["profil", "cabang", "unit-usaha", "branches", "business-units"]);
 const RESERVED_CORE_SLUGS = new Set([
-  "home",
-  "profil",
-  "cabang",
-  "branches",
-  "unit-usaha",
-  "business-units",
-  "produk",
-  "layanan",
-  "services",
-  "portofolio",
-  "portfolio",
-  "portfolios",
-  "berita",
-  "artikel",
-  "news",
-  "articles",
-  "karir",
-  "karier",
-  "careers",
-  "kontak",
-  "contact",
+  "home", "profil", "cabang", "branches", "unit-usaha", "business-units",
+  "produk", "layanan", "services", "portofolio", "portfolio", "portfolios",
+  "berita", "artikel", "news", "articles", "karir", "karier", "careers",
+  "kontak", "contact",
 ]);
 
 export function isSlugAllowedByModules(
@@ -79,12 +67,28 @@ export function isPublicPageVisible(
   return modules ? isSlugAllowedByModules(page.slug, modules) : true;
 }
 
-function toNavChildItem(page: PageDetail): NavItem {
+function toPageNavItem(page: PageDetail, fallbackLabel?: string): NavItem {
+  const trimmedTitle = page.title.trim();
+  const label = trimmedTitle.length > 0 ? trimmedTitle : (fallbackLabel ?? page.slug);
+  const redirectUrl = resolvePageRedirectUrl(page);
+  if (redirectUrl) {
+    return {
+      label,
+      href: redirectUrl,
+      description: page.meta_desc ?? extractRedirectHostLabel(redirectUrl),
+      isExternal: true,
+    };
+  }
+
   return {
-    label: page.title,
-    href: `/${page.slug}`,
+    label,
+    href: page.slug === "home" ? "/" : `/${page.slug}`,
     description: page.meta_desc ?? undefined,
   };
+}
+
+function toNavChildItem(page: PageDetail): NavItem {
+  return toPageNavItem(page);
 }
 
 export function getHeaderNavigationItems(
@@ -183,7 +187,7 @@ export function buildHeaderNavigationFromPages(
   const aboutPages = visible.filter((p) => ABOUT_GROUP_SLUGS.has(p.slug));
   const firstAbout = aboutPages.at(0);
   if (aboutPages.length === 1 && firstAbout) {
-    items.push({ label: firstAbout.title, href: `/${firstAbout.slug}` });
+    items.push(toPageNavItem(firstAbout));
   } else if (aboutPages.length > 1 && firstAbout) {
     items.push({
       label: "Tentang",
@@ -194,27 +198,24 @@ export function buildHeaderNavigationFromPages(
 
   const produkPage = visible.find((p) => p.slug === "produk");
   if (modules.services && produkPage) {
-    items.push({ label: produkPage.title || "Produk", href: "/produk" });
+    items.push(toPageNavItem(produkPage, "Produk"));
   }
 
   const portofolioPage = visible.find(
     (p) => p.slug === "portofolio" || p.slug === "portfolio"
   );
   if (modules.portfolios && portofolioPage) {
-    items.push({
-      label: portofolioPage.title || "Portofolio",
-      href: `/${portofolioPage.slug}`,
-    });
+    items.push(toPageNavItem(portofolioPage, "Portofolio"));
   }
 
   const beritaPage = visible.find((p) => p.slug === "berita");
   if (modules.articles && beritaPage) {
-    items.push({ label: beritaPage.title || "Berita", href: "/berita" });
+    items.push(toPageNavItem(beritaPage, "Berita"));
   }
 
   const karirPage = visible.find((p) => p.slug === "karir");
   if (modules.careers && karirPage) {
-    items.push({ label: karirPage.title || "Karir", href: "/karir" });
+    items.push(toPageNavItem(karirPage, "Karir"));
   }
 
   const extraPages = visible.filter(
@@ -222,11 +223,11 @@ export function buildHeaderNavigationFromPages(
   );
   const firstExtra = extraPages.at(0);
   if (extraPages.length === 1 && firstExtra) {
-    items.push({ label: firstExtra.title, href: `/${firstExtra.slug}` });
+    items.push(toPageNavItem(firstExtra));
   } else if (extraPages.length > 1 && firstExtra) {
     items.push({
       label: "Lainnya",
-      href: `/${firstExtra.slug}`,
+      href: toPageNavItem(firstExtra).href,
       children: extraPages.map(toNavChildItem),
     });
   }
@@ -243,10 +244,7 @@ export function buildFooterNavigationFromPages(
     return getNavigationItems(modules);
   }
 
-  return visible.map((page) => ({
-    label: page.title,
-    href: page.slug === "home" ? "/" : `/${page.slug}`,
-  }));
+  return visible.map((page) => toPageNavItem(page));
 }
 
 export function resolveContactNavHref(
@@ -256,8 +254,11 @@ export function resolveContactNavHref(
   if (!modules.contact) {
     return null;
   }
-  const hasKontak = pages.some(
+  const kontakPage = pages.find(
     (p) => p.slug === "kontak" && isPublicPageVisible(p, modules)
   );
-  return hasKontak || pages.length === 0 ? "/kontak" : "/#contact";
+  if (kontakPage) {
+    return resolvePageRedirectUrl(kontakPage) ?? "/kontak";
+  }
+  return pages.length === 0 ? "/kontak" : "/#contact";
 }

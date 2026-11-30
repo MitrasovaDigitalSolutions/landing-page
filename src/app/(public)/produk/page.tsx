@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { Container } from "@/components/layout/container";
 import { PageHero } from "@/components/layout/page-hero";
 import { SectionHeading } from "@/components/layout/section-heading";
@@ -18,6 +18,7 @@ import {
 import { resolveServicesLayout } from "@/features/services/utils/service-display";
 import { buildPageMetadata, resolveSiteUrl } from "@/lib/seo";
 import { getSiteSettings } from "@/services/api/settings.service";
+import { resolvePageRedirectUrl } from "@/utils/page-redirect";
 import { unwrapSettled } from "@/utils/promise";
 
 export const instant = false;
@@ -62,6 +63,11 @@ export default async function ProdukPage(): Promise<React.JSX.Element> {
   );
   if (!effectiveModules.services || page?.is_active === false) {
     notFound();
+  }
+
+  const redirectUrl = resolvePageRedirectUrl(page);
+  if (redirectUrl) {
+    redirect(redirectUrl);
   }
 
   const servicesLayout = resolveServicesLayout(settings.services?.layout);

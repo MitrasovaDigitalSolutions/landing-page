@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { InstagramSection } from "@/components/sections/instagram-section";
 import { StrategyProgramSection } from "@/components/sections/strategy-program-section";
 import { env } from "@/config/env";
@@ -18,6 +18,7 @@ import { ProfileStrategyTabs } from "@/features/profile/components/profile-strat
 import { ProfileVisionMission } from "@/features/profile/components/profile-vision-mission";
 import { buildPageMetadata, resolveSiteUrl } from "@/lib/seo";
 import { getSiteSettings } from "@/services/api/settings.service";
+import { resolvePageRedirectUrl } from "@/utils/page-redirect";
 import { unwrapSettled } from "@/utils/promise";
 
 export const instant = false;
@@ -53,6 +54,11 @@ export default async function ProfilPage(): Promise<React.JSX.Element> {
 
   if (page?.is_active === false) {
     notFound();
+  }
+
+  const redirectUrl = resolvePageRedirectUrl(page);
+  if (redirectUrl) {
+    redirect(redirectUrl);
   }
 
   const sections = [...(page?.sections ?? [])]

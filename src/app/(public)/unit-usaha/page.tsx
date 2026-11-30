@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { PageHero } from "@/components/layout/page-hero";
 import { env } from "@/config/env";
 import { resolveEffectiveModules, resolveSiteConfig } from "@/config/sites";
@@ -8,6 +8,7 @@ import { getBusinessUnits } from "@/features/business-units/services/business-un
 import { getPageBySlug } from "@/features/home/services/home.queries";
 import { buildPageMetadata, resolveSiteUrl } from "@/lib/seo";
 import { getSiteSettings } from "@/services/api/settings.service";
+import { resolvePageRedirectUrl } from "@/utils/page-redirect";
 import { unwrapSettled } from "@/utils/promise";
 
 export const instant = false;
@@ -49,6 +50,11 @@ export default async function UnitUsahaPage(): Promise<React.JSX.Element> {
   );
   if (!effectiveModules.businessUnits || page?.is_active === false) {
     notFound();
+  }
+
+  const redirectUrl = resolvePageRedirectUrl(page);
+  if (redirectUrl) {
+    redirect(redirectUrl);
   }
 
   const sections = (page?.sections ?? []).filter((s) => s.is_active !== false);

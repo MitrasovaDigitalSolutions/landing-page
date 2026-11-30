@@ -4,6 +4,7 @@ import { ArrowRight, Mail, MessageCircle, Phone } from "lucide-react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import type { SiteContactSettings } from "@/types/site-settings.types";
+import { isExternalHttpUrl } from "@/utils/page-redirect";
 
 interface NavbarMobileFooterProps {
   contact?: SiteContactSettings;
@@ -62,7 +63,17 @@ export function NavbarMobileFooter({
             className="h-10 w-full rounded-xl font-bold"
             nativeButton={false}
             onClick={onNavigate}
-            render={<Link href={contactHref} />}
+            render={
+              isExternalHttpUrl(contactHref) ? (
+                <a
+                  href={contactHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                />
+              ) : (
+                <Link href={contactHref} />
+              )
+            }
           >
             <span>Hubungi Kami</span>
             <ArrowRight className="size-4" />

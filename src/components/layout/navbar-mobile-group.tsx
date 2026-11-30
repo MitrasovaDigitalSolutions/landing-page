@@ -1,6 +1,6 @@
 "use client";
 
-import { ChevronDown } from "lucide-react";
+import { ArrowUpRight, ChevronDown } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 import type { NavItem } from "@/config/navigation";
@@ -39,16 +39,30 @@ export function NavbarMobileGroup({
 
       {expanded ? (
         <div className="flex flex-col gap-0.5 border-t border-slate-200/70 px-3 py-2.5">
-          {items.map((child) => (
-            <Link
-              key={child.href}
-              href={child.href}
-              onClick={onNavigate}
-              className="rounded-lg px-2.5 py-2 text-xs font-semibold text-slate-700 transition-colors hover:bg-white hover:text-primary"
-            >
-              {child.label}
-            </Link>
-          ))}
+          {items.map((child) =>
+            child.isExternal ? (
+              <a
+                key={`${child.label}-${child.href}`}
+                href={child.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={onNavigate}
+                className="flex items-center justify-between rounded-lg px-2.5 py-2 text-xs font-semibold text-slate-700 transition-colors hover:bg-white hover:text-primary"
+              >
+                <span>{child.label}</span>
+                <ArrowUpRight className="size-3.5 text-slate-400" />
+              </a>
+            ) : (
+              <Link
+                key={`${child.label}-${child.href}`}
+                href={child.href}
+                onClick={onNavigate}
+                className="rounded-lg px-2.5 py-2 text-xs font-semibold text-slate-700 transition-colors hover:bg-white hover:text-primary"
+              >
+                {child.label}
+              </Link>
+            )
+          )}
         </div>
       ) : null}
     </div>

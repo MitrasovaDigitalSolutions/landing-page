@@ -121,7 +121,11 @@ export async function buildLiveSitemapXml(siteKey: string): Promise<string> {
   };
 
   for (const page of pages) {
-    if (page.slug !== "home" && isPublicPageVisible(page, effectiveModules)) {
+    if (
+      page.slug !== "home" &&
+      !page.is_redirect &&
+      isPublicPageVisible(page, effectiveModules)
+    ) {
       pushEntry(`/${page.slug}`, "weekly", "0.8");
     }
   }

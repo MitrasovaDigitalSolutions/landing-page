@@ -4,6 +4,7 @@ import {
   ArrowUpRight,
   Briefcase,
   Building2,
+  ExternalLink,
   FileText,
   MapPin,
   Users,
@@ -15,6 +16,25 @@ import { cn } from "@/lib/utils";
 
 interface NavbarAboutPanelProps {
   items: NavItem[];
+}
+
+function renderPanelIcon(item: NavItem): React.JSX.Element {
+  if (item.isExternal) {
+    return <ExternalLink className="size-4" />;
+  }
+  if (item.href === "/profil") {
+    return <Building2 className="size-4" />;
+  }
+  if (item.href === "/cabang") {
+    return <MapPin className="size-4" />;
+  }
+  if (item.href === "/unit-usaha") {
+    return <Briefcase className="size-4" />;
+  }
+  if (item.href === "/karir") {
+    return <Users className="size-4" />;
+  }
+  return <FileText className="size-4" />;
 }
 
 export function NavbarAboutPanel({
@@ -31,24 +51,23 @@ export function NavbarAboutPanel({
     >
       {items.map((item) => (
         <NavigationMenuLink
-          key={item.href}
+          key={`${item.label}-${item.href}`}
           closeOnClick
-          render={<Link href={item.href} />}
+          render={
+            item.isExternal ? (
+              <a
+                href={item.href}
+                target="_blank"
+                rel="noopener noreferrer"
+              />
+            ) : (
+              <Link href={item.href} />
+            )
+          }
           className="group flex items-start gap-3 rounded-xl p-2.5 hover:bg-slate-100/90"
         >
           <span className="mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-lg border border-primary/15 bg-primary/8 text-primary">
-            {item.href === "/profil" ? <Building2 className="size-4" /> : null}
-            {item.href === "/cabang" ? <MapPin className="size-4" /> : null}
-            {item.href === "/unit-usaha" ? (
-              <Briefcase className="size-4" />
-            ) : null}
-            {item.href === "/karir" ? <Users className="size-4" /> : null}
-            {item.href !== "/profil" &&
-            item.href !== "/cabang" &&
-            item.href !== "/unit-usaha" &&
-            item.href !== "/karir" ? (
-              <FileText className="size-4" />
-            ) : null}
+            {renderPanelIcon(item)}
           </span>
           <span className="min-w-0 flex-1">
             <span className="flex items-center justify-between text-xs font-bold text-slate-900 group-hover:text-primary">

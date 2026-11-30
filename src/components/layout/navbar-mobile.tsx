@@ -1,6 +1,6 @@
 "use client";
 
-import { Menu } from "lucide-react";
+import { ArrowUpRight, Menu } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 import { NavbarMobileFooter } from "@/components/layout/navbar-mobile-footer";
@@ -142,9 +142,25 @@ export function NavbarMobile({
               );
             }
 
+            if (item.isExternal) {
+              return (
+                <a
+                  key={`${item.label}-${item.href}`}
+                  href={item.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={closeMenu}
+                  className="flex items-center justify-between rounded-xl px-3.5 py-2.5 text-sm font-semibold text-slate-700 transition-colors hover:bg-slate-100 hover:text-primary"
+                >
+                  <span>{item.label}</span>
+                  <ArrowUpRight className="size-3.5 text-slate-400" />
+                </a>
+              );
+            }
+
             return (
               <Link
-                key={item.href}
+                key={`${item.label}-${item.href}`}
                 href={item.href}
                 onClick={closeMenu}
                 className="rounded-xl px-3.5 py-2.5 text-sm font-semibold text-slate-700 transition-colors hover:bg-slate-100 hover:text-primary"

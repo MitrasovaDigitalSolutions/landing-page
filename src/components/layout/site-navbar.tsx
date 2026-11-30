@@ -13,6 +13,7 @@ import { cn } from "@/lib/utils";
 import type { Service, ServiceType } from "@/types/api.types";
 import type { SiteConfig } from "@/types/site.types";
 import type { SiteSettings } from "@/types/site-settings.types";
+import { isExternalHttpUrl } from "@/utils/page-redirect";
 
 interface SiteNavbarProps {
   config: SiteConfig;
@@ -132,7 +133,17 @@ export function SiteNavbar({
               size="sm"
               nativeButton={false}
               className="h-9 gap-1.5 rounded-full px-4 text-xs font-bold shadow-xs"
-              render={<Link href={contactHref} />}
+              render={
+                isExternalHttpUrl(contactHref) ? (
+                  <a
+                    href={contactHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  />
+                ) : (
+                  <Link href={contactHref} />
+                )
+              }
             >
               <span>Hubungi Kami</span>
               <ArrowUpRight className="size-3.5" />

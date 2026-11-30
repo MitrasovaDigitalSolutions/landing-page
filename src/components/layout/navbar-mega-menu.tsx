@@ -1,5 +1,6 @@
 "use client";
 
+import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { NavbarAboutPanel } from "@/components/layout/navbar-about-panel";
@@ -24,11 +25,16 @@ interface NavbarMegaMenuProps {
 }
 
 function isNavItemActive(pathname: string, item: NavItem): boolean {
+  if (item.isExternal) {
+    return false;
+  }
   if (item.href === "/") {
     return pathname === "/";
   }
   if (item.children && item.children.length > 0) {
-    return item.children.some((child) => pathname.startsWith(child.href));
+    return item.children.some(
+      (child) => !child.isExternal && pathname.startsWith(child.href)
+    );
   }
   if (item.href === "/produk") {
     return pathname.startsWith("/produk") || pathname.startsWith("/services");
@@ -110,8 +116,32 @@ export function NavbarMegaMenu({
             );
           }
 
+          if (item.isExternal) {
+            return (
+              <NavigationMenuItem key={`${item.label}-${item.href}`}>
+                <NavigationMenuLink
+                  active={false}
+                  render={
+                    <a
+                      href={item.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    />
+                  }
+                  className={cn(
+                    "h-9 rounded-full px-3.5 text-sm font-semibold",
+                    linkSurfaceClass
+                  )}
+                >
+                  <span>{item.label}</span>
+                  <ArrowUpRight className="size-3.5 opacity-75" />
+                </NavigationMenuLink>
+              </NavigationMenuItem>
+            );
+          }
+
           return (
-            <NavigationMenuItem key={item.href}>
+            <NavigationMenuItem key={`${item.label}-${item.href}`}>
               <NavigationMenuLink
                 active={isActive}
                 render={<Link href={item.href} />}
