@@ -30,9 +30,6 @@ export function PartnersSection({
               Dipercaya oleh Institusi & Mitra Strategis
             </h3>
           </div>
-          <span className="text-xs font-medium text-slate-500 dark:text-slate-400">
-            Kolaborasi resmi lintas perbankan & asosiasi usaha
-          </span>
         </div>
       </Container>
 
