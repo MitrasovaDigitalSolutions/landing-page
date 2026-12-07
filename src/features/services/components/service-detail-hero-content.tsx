@@ -1,7 +1,10 @@
-import { ArrowDown, Check, MessageCircle, Package } from "lucide-react";
+import { ArrowDown, Check, Download, MessageCircle, Package } from "lucide-react";
 import { DynamicIcon } from "@/components/shared/dynamic-icon";
 import { Button } from "@/components/ui/button";
-import { hasStartingPriceLabel } from "@/features/services/utils/service-display";
+import {
+  hasStartingPriceLabel,
+  type ServiceDocumentInfo,
+} from "@/features/services/utils/service-display";
 import type { Service } from "@/types/api.types";
 
 interface ServiceDetailHeroContentProps {
@@ -11,6 +14,7 @@ interface ServiceDetailHeroContentProps {
   showShowcaseHero: boolean;
   formattedPrice: string | null;
   highlights: string[];
+  serviceDocument: ServiceDocumentInfo | null;
   waUrl: string | null;
 }
 
@@ -21,6 +25,7 @@ export function ServiceDetailHeroContent({
   showShowcaseHero,
   formattedPrice,
   highlights,
+  serviceDocument,
   waUrl,
 }: ServiceDetailHeroContentProps): React.JSX.Element {
   const showStartFrom = Boolean(
@@ -115,6 +120,24 @@ export function ServiceDetailHeroContent({
           <span>Ajukan & Konsultasi</span>
           <ArrowDown className="size-3.5" />
         </Button>
+
+        {serviceDocument ? (
+          <Button
+            variant="outline"
+            size="lg"
+            nativeButton={false}
+            className="h-11 gap-2 rounded-xl border-primary/30 bg-primary/5 px-5 text-xs font-bold text-primary hover:bg-primary/10 hover:text-primary"
+            render={
+              <a
+                href={serviceDocument.downloadUrl}
+                download={serviceDocument.fileName}
+              />
+            }
+          >
+            <Download className="size-4" />
+            <span>Download Dokumen ({serviceDocument.extension})</span>
+          </Button>
+        ) : null}
       </div>
     </div>
   );

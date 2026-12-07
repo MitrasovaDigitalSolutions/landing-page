@@ -65,6 +65,8 @@ export interface Service {
   features: string[] | null;
   price?: number | null;
   price_note?: string | null;
+  document_path?: string | null;
+  document_url?: string | null;
   is_featured: boolean;
   is_active?: boolean;
   order: number;

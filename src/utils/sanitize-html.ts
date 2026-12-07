@@ -63,6 +63,16 @@ export function isHtmlContent(raw: string): boolean {
   return HTML_TAG_PATTERN.test(raw);
 }
 
+export function hasMeaningfulHtmlContent(raw?: string | null): boolean {
+  if (!raw) return false;
+  if (/<img\b/i.test(raw)) return true;
+  const plainText = raw
+    .replaceAll(/<[^>]+>/g, " ")
+    .replaceAll(/&nbsp;/gi, " ")
+    .trim();
+  return plainText.length > 0;
+}
+
 export function normalizeArticleBodyInput(raw?: string | null): string {
   if (!raw) return "";
   const trimmed = raw.trim();
@@ -113,3 +123,5 @@ export function sanitizeArticleHtml(raw: string): string {
     },
   });
 }
+
+export const sanitizeRichHtml = sanitizeArticleHtml;

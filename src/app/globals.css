@@ -251,6 +251,12 @@
   margin-top: 0.25rem;
 }
 
+.rich-content strong,
+.rich-content b {
+  color: var(--foreground);
+  font-weight: 700;
+}
+
 .rich-content blockquote {
   border-left: 3px solid var(--primary);
   background-color: var(--muted);

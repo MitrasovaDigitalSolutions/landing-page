@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Container } from "@/components/layout/container";
 import { ServiceDetailHeroContent } from "@/features/services/components/service-detail-hero-content";
 import { ServiceDetailMedia } from "@/features/services/components/service-detail-media";
+import type { ServiceDocumentInfo } from "@/features/services/utils/service-display";
 import { cn } from "@/lib/utils";
 import type { Service } from "@/types/api.types";
 
@@ -12,6 +13,7 @@ interface ServiceDetailHeroProps {
   iconName?: string | null;
   showShowcaseHero: boolean;
   formattedPrice: string | null;
+  serviceDocument: ServiceDocumentInfo | null;
   waUrl: string | null;
 }
 
@@ -21,6 +23,7 @@ export function ServiceDetailHero({
   iconName,
   showShowcaseHero,
   formattedPrice,
+  serviceDocument,
   waUrl,
 }: ServiceDetailHeroProps): React.JSX.Element {
   const highlights = (service.features ?? []).filter(Boolean).slice(0, 3);
@@ -50,6 +53,7 @@ export function ServiceDetailHero({
             showShowcaseHero={showShowcaseHero}
             formattedPrice={formattedPrice}
             highlights={highlights}
+            serviceDocument={serviceDocument}
             waUrl={waUrl}
           />
 

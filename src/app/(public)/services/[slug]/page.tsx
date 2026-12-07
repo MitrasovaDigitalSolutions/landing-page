@@ -14,6 +14,8 @@ import {
 } from "@/features/services/services/services.queries";
 import {
   formatServicePrice,
+  resolveServiceBodyDisplay,
+  resolveServiceDocument,
   resolveServicesLayout,
 } from "@/features/services/utils/service-display";
 import { buildPageMetadata, resolveSiteUrl } from "@/lib/seo";
@@ -57,20 +59,6 @@ export async function generateMetadata({
   });
 }
 
-function getDistinctBodyParagraphs(
-  body: string | null,
-  features: string[]
-): string[] {
-  if (!body) {
-    return [];
-  }
-  const featureSet = new Set(features.map((f) => f.trim().toLowerCase()));
-  return body
-    .split(/\r?\n/)
-    .map((line) => line.trim())
-    .filter((line) => Boolean(line) && !featureSet.has(line.toLowerCase()));
-}
-
 function buildServiceStructuredData(
   service: NonNullable<Awaited<ReturnType<typeof getServiceBySlug>>>,
   siteUrl: string,
@@ -103,7 +91,8 @@ async function loadServiceViewData(slug: string, siteKey: string) {
     notFound();
   }
   const features = service.features ?? [];
-  const distinctBody = getDistinctBodyParagraphs(service.body, features);
+  const { points, bodyHtml } = resolveServiceBodyDisplay(service.body, features);
+  const serviceDocument = resolveServiceDocument(service);
   const waDigits = settings.contact?.whatsapp?.replaceAll(/\D/g, "");
   const branches =
     effectiveModules.branches && effectiveModules.contact
@@ -128,8 +117,9 @@ async function loadServiceViewData(slug: string, siteKey: string) {
     siteName,
     siteUrl,
     features,
-    distinctBody,
-    points: features.length > 0 ? features : distinctBody,
+    points,
+    bodyHtml,
+    serviceDocument,
     siblingServices: allServices.filter(
       (s) => s.id !== service.id && s.service_type_id === service.service_type_id
     ),
@@ -161,8 +151,9 @@ export default async function ServiceDetailPage({
     siteName,
     siteUrl,
     features,
-    distinctBody,
     points,
+    bodyHtml,
+    serviceDocument,
     siblingServices,
     waUrl,
     structuredData,
@@ -178,6 +169,7 @@ export default async function ServiceDetailPage({
         iconName={iconName}
         showShowcaseHero={servicesLayout !== "accordion" || hasImage}
         formattedPrice={formattedPrice}
+        serviceDocument={serviceDocument}
         waUrl={waUrl}
       />
 
@@ -187,7 +179,8 @@ export default async function ServiceDetailPage({
         servicesLayout={servicesLayout}
         points={points}
         features={features}
-        distinctBody={distinctBody}
+        bodyHtml={bodyHtml}
+        serviceDocument={serviceDocument}
         siblingServices={siblingServices}
       />
 

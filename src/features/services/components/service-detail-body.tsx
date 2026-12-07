@@ -2,7 +2,9 @@ import { CheckCircle2 } from "lucide-react";
 import Link from "next/link";
 import { Container } from "@/components/layout/container";
 import { ProductGrid } from "@/features/services/components/product-grid";
+import { ServiceDocumentCard } from "@/features/services/components/service-document-card";
 import { ServiceSiblingsBox } from "@/features/services/components/service-siblings-box";
+import type { ServiceDocumentInfo } from "@/features/services/utils/service-display";
 import { cn } from "@/lib/utils";
 import type { Service } from "@/types/api.types";
 import type { ServicesLayout } from "@/types/site-settings.types";
@@ -13,7 +15,8 @@ interface ServiceDetailBodyProps {
   servicesLayout: ServicesLayout;
   points: string[];
   features: string[];
-  distinctBody: string[];
+  bodyHtml: string | null;
+  serviceDocument: ServiceDocumentInfo | null;
   siblingServices: Service[];
 }
 
@@ -23,7 +26,8 @@ export function ServiceDetailBody({
   servicesLayout,
   points,
   features,
-  distinctBody,
+  bodyHtml,
+  serviceDocument,
   siblingServices,
 }: ServiceDetailBodyProps): React.JSX.Element {
   const useTwoColPoints = points.length > 3;
@@ -82,17 +86,23 @@ export function ServiceDetailBody({
           </div>
         ) : null}
 
-        {features.length > 0 && distinctBody.length > 0 ? (
+        {bodyHtml ? (
           <div className="rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-card p-5 shadow-xs sm:p-7">
             <h2 className="text-base font-bold text-slate-900 dark:text-slate-100 sm:text-lg">
-              Informasi Tambahan
+              {features.length > 0 ? "Informasi Tambahan" : "Deskripsi Lengkap"}
             </h2>
-            <div className="mt-3 space-y-2.5 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
-              {distinctBody.map((line) => (
-                <p key={line}>{line}</p>
-              ))}
-            </div>
+            <div
+              className="rich-content mt-3"
+              dangerouslySetInnerHTML={{ __html: bodyHtml }}
+            />
           </div>
+        ) : null}
+
+        {serviceDocument ? (
+          <ServiceDocumentCard
+            documentInfo={serviceDocument}
+            serviceName={serviceName}
+          />
         ) : null}
 
         {relatedBlock}
