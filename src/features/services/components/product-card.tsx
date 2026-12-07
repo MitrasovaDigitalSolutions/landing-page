@@ -41,7 +41,7 @@ export function ProductCard({ service }: ProductCardProps): React.JSX.Element {
             className="object-cover transition-transform duration-300 group-hover:scale-105"
           />
         ) : (
-          <div className="flex size-full flex-col items-center justify-center gap-2 bg-slate-100 dark:bg-slate-800/80 text-slate-400 transition-colors group-hover:bg-slate-200/70 group-hover:text-primary/70">
+          <div className="flex size-full flex-col items-center justify-center gap-2 bg-slate-100 dark:bg-slate-800/80 text-slate-400 transition-colors group-hover:bg-slate-200/70 dark:group-hover:bg-slate-800 group-hover:text-primary/70">
             <DynamicIcon
               name={iconName}
               fallback={Package}

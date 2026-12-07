@@ -116,7 +116,7 @@ export default async function PortfolioDetailPage({
   return (
     <div>
       <JsonLd data={breadcrumbJsonLd} />
-      <section className="relative overflow-hidden border-b border-slate-200/80 dark:border-slate-800 bg-gradient-to-br from-primary/8 via-sky-50/50 to-white dark:to-background py-14 md:py-20">
+      <section className="relative overflow-hidden border-b border-slate-200/80 dark:border-slate-800 bg-gradient-to-br from-primary/8 via-sky-50/50 to-white dark:from-primary/10 dark:via-slate-900/80 dark:to-background py-14 md:py-20">
         <Container>
           <Link
             href="/#portfolios"
@@ -158,7 +158,7 @@ export default async function PortfolioDetailPage({
       <section className="border-b border-slate-200/80 dark:border-slate-800 bg-white dark:bg-card py-14 md:py-20">
         <Container>
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
-            <div className="relative aspect-16/10 w-full overflow-hidden rounded-2xl border-4 border-white bg-sky-50 dark:bg-sky-950/40 shadow-xl shadow-primary/10 lg:col-span-7">
+            <div className="relative aspect-16/10 w-full overflow-hidden rounded-2xl border-4 border-white dark:border-slate-800 bg-sky-50 dark:bg-sky-950/40 shadow-xl shadow-primary/10 lg:col-span-7">
               <SmartImage
                 src={portfolio.thumbnail_url}
                 fallbackPath={portfolio.thumbnail_path}

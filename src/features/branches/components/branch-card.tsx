@@ -91,7 +91,7 @@ export function BranchCard({
           className={
             branch.is_primary
               ? "absolute top-3 left-3 rounded-lg bg-primary-solid px-2.5 py-1 text-[10px] font-bold tracking-wider text-white uppercase shadow-xs"
-              : "absolute top-3 left-3 rounded-lg border border-white/80 bg-white/95 dark:bg-card/95 px-2.5 py-1 text-[10px] font-bold tracking-wider text-slate-700 dark:text-slate-300 uppercase shadow-xs"
+              : "absolute top-3 left-3 rounded-lg border border-white/80 dark:border-slate-700/80 bg-white/95 dark:bg-card/95 px-2.5 py-1 text-[10px] font-bold tracking-wider text-slate-700 dark:text-slate-300 uppercase shadow-xs"
           }
         >
           {branch.is_primary ? "Kantor Pusat" : "Kantor Cabang"}

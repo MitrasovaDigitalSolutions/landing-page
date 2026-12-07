@@ -71,7 +71,7 @@ export function AboutStatsSection({
                   return (
                     <div
                       key={`${stat.label}-${idx}`}
-                      className="rounded-2xl border border-primary/15 bg-gradient-to-br from-primary/5 via-white dark:via-card to-sky-50/50 p-5 shadow-2xs"
+                      className="rounded-2xl border border-primary/15 dark:border-slate-800 bg-gradient-to-br from-primary/5 via-white to-sky-50/50 dark:from-primary/10 dark:via-card dark:to-slate-900/80 p-5 shadow-2xs"
                     >
                       <div className="flex size-9 items-center justify-center rounded-xl bg-primary/10 text-primary">
                         <Icon className="size-4" />
@@ -92,7 +92,7 @@ export function AboutStatsSection({
           {showVisualPanel ? (
             <div className="relative lg:col-span-6">
               <div className="pointer-events-none absolute -inset-4 -z-10 rounded-3xl bg-gradient-to-tr from-primary/15 via-sky-300/15 to-transparent blur-2xl" />
-              <div className="relative aspect-16/10 w-full overflow-hidden rounded-2xl border-4 border-white bg-sky-50 dark:bg-sky-950/40 shadow-xl shadow-primary/10">
+              <div className="relative aspect-16/10 w-full overflow-hidden rounded-2xl border-4 border-white dark:border-slate-800 bg-sky-50 dark:bg-sky-950/40 shadow-xl shadow-primary/10">
                 {imageSrc ? (
                   <SmartImage
                     src={imageSrc}

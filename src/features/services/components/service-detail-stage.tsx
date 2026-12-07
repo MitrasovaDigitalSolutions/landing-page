@@ -28,7 +28,7 @@ export function ServiceDetailStage({
         type="button"
         onClick={onZoom}
         aria-label={`Perbesar gambar ${serviceName}`}
-        className="group relative block aspect-4/3 w-full cursor-zoom-in overflow-hidden rounded-2xl bg-white dark:bg-card ring-1 ring-slate-200/70 outline-none focus-visible:ring-2 focus-visible:ring-primary"
+        className="group relative block aspect-4/3 w-full cursor-zoom-in overflow-hidden rounded-2xl bg-white dark:bg-card ring-1 ring-slate-200/70 dark:ring-slate-800 outline-none focus-visible:ring-2 focus-visible:ring-primary"
       >
         <SmartImage
           src={imageUrl}

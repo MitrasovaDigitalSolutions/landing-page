@@ -46,7 +46,7 @@ export function PortfolioCard({
             fallback={fallbackGraphic}
           />
           {portfolio.service_type ? (
-            <span className="absolute top-3 left-3 rounded-lg border border-white/80 bg-white/95 dark:bg-card/95 px-2.5 py-1 text-[10px] font-bold text-primary uppercase shadow-xs">
+            <span className="absolute top-3 left-3 rounded-lg border border-white/80 dark:border-slate-700/80 bg-white/95 dark:bg-card/95 px-2.5 py-1 text-[10px] font-bold text-primary uppercase shadow-xs">
               {portfolio.service_type.name}
             </span>
           ) : null}
