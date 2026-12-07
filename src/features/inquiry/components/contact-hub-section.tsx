@@ -49,6 +49,7 @@ export function ContactHubSection({
               officeSection={officeSection}
               contact={contact}
               legal={legal}
+              showBranchesLink={branches.length > 0}
             />
           </div>
 

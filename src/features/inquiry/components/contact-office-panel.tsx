@@ -9,6 +9,7 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 import type { PageSection } from "@/types/api.types";
 import type {
   SiteContactSettings,
@@ -23,12 +24,14 @@ interface ContactOfficePanelProps {
   officeSection?: PageSection;
   contact?: SiteContactSettings;
   legal?: SiteLegalSettings;
+  showBranchesLink?: boolean;
 }
 
 export function ContactOfficePanel({
   officeSection,
   contact,
   legal,
+  showBranchesLink = false,
 }: ContactOfficePanelProps): React.JSX.Element {
   const title = officeSection?.title ?? "Kantor Pusat & Saluran Resmi";
   const address = officeSection?.body ?? contact?.address ?? "";
@@ -39,6 +42,8 @@ export function ContactOfficePanel({
   const mapsEmbed = resolveMapsIframeSrc(rawMapsEmbed);
   const mapsHref = resolveDirectMapsUrl(rawMapsEmbed, address);
   const waDigits = contact?.whatsapp?.replaceAll(/\D/g, "");
+  const hasActionButtons = Boolean(mapsHref) || showBranchesLink;
+  const showTwoColumns = Boolean(mapsHref) && showBranchesLink;
 
   return (
     <div className="space-y-4 rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-surface-subtle p-5 sm:p-6">
@@ -114,33 +119,42 @@ export function ContactOfficePanel({
         </div>
       ) : null}
 
-      <div className="grid grid-cols-1 gap-2.5 pt-1 sm:grid-cols-2">
-        {mapsHref ? (
-          <Button
-            variant="outline"
-            size="sm"
-            nativeButton={false}
-            className="h-9 gap-1.5 rounded-xl border-slate-200 dark:border-slate-800 bg-white dark:bg-card text-xs font-bold text-slate-700 dark:text-slate-300 hover:border-primary/40 hover:text-primary"
-            render={
-              <a href={mapsHref} target="_blank" rel="noopener noreferrer" />
-            }
-          >
-            <span>Buka Maps</span>
-            <ExternalLink className="size-3.5" />
-          </Button>
-        ) : null}
-
-        <Button
-          variant="outline"
-          size="sm"
-          nativeButton={false}
-          className="h-9 gap-1.5 rounded-xl border-slate-200 dark:border-slate-800 bg-white dark:bg-card text-xs font-bold text-slate-700 dark:text-slate-300 hover:border-primary/40 hover:text-primary"
-          render={<Link href="/cabang" />}
+      {hasActionButtons ? (
+        <div
+          className={cn(
+            "grid grid-cols-1 gap-2.5 pt-1",
+            showTwoColumns && "sm:grid-cols-2"
+          )}
         >
-          <span>Lihat Cabang</span>
-          <ArrowRight className="size-3.5" />
-        </Button>
-      </div>
+          {mapsHref ? (
+            <Button
+              variant="outline"
+              size="sm"
+              nativeButton={false}
+              className="h-9 gap-1.5 rounded-xl border-slate-200 dark:border-slate-800 bg-white dark:bg-card text-xs font-bold text-slate-700 dark:text-slate-300 hover:border-primary/40 hover:text-primary"
+              render={
+                <a href={mapsHref} target="_blank" rel="noopener noreferrer" />
+              }
+            >
+              <span>Buka Maps</span>
+              <ExternalLink className="size-3.5" />
+            </Button>
+          ) : null}
+
+          {showBranchesLink ? (
+            <Button
+              variant="outline"
+              size="sm"
+              nativeButton={false}
+              className="h-9 gap-1.5 rounded-xl border-slate-200 dark:border-slate-800 bg-white dark:bg-card text-xs font-bold text-slate-700 dark:text-slate-300 hover:border-primary/40 hover:text-primary"
+              render={<Link href="/cabang" />}
+            >
+              <span>Lihat Cabang</span>
+              <ArrowRight className="size-3.5" />
+            </Button>
+          ) : null}
+        </div>
+      ) : null}
     </div>
   );
 }
